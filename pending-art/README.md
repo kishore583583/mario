@@ -1,0 +1,2 @@
+# Optional pending artwork
+The original walk atlas was edited to give Milo and Lina distinctive embroidered M work caps. This is the only finished M-cap sheet. Version 13 still uses the original live character artwork; matching idle, jump, fall, kick, win and crouch sheets would be needed before integrating caps consistently. Do not use a proprietary character logo or recreate someone else's game assets.

@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#13acdb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Birthy Mario"><link rel="apple-touch-icon" href="assets/cake.png"><link rel="manifest" href="manifest.webmanifest"><title>Birthy Mario — Birthday Adventure</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;background:#0baeea;color:#183552;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer;border:0;color:inherit}button:focus-visible{outline:3px solid #fff;outline-offset:3px}canvas#world{touch-action:none;display:block;width:100%;height:100%;position:absolute;inset:0}#menu{touch-action:pan-y;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(90deg,rgba(2,31,59,.34),rgba(2,31,59,.1));overflow:auto}.panel{width:min(490px,100%);border:3px solid rgba(255,255,255,.95);border-radius:28px;background:rgba(255,255,255,.96);padding:22px 28px;box-shadow:0 12px 50px #00467d55;text-align:center;margin:auto}.eyebrow{font-size:12px;letter-spacing:.15em;font-weight:900;color:#277ba8;text-transform:uppercase}h1{font-size:clamp(34px,6vw,53px);line-height:1;letter-spacing:-.055em;color:#087bc1;margin:6px 0 6px;font-weight:1000;text-shadow:0 3px 0 #c8edff}h1 span{color:#f49c21}.sub{font-size:14px;color:#52718a;margin:4px 0 16px}.setting{text-align:left;margin:12px 0}.setting label{display:block;font-size:14px;font-weight:800;margin-bottom:6px;color:#365675}.options{display:flex;gap:7px;flex-wrap:nowrap}.options button{flex:1;border:2px solid #d5e7f0;border-radius:13px;background:#f3f9fb;padding:10px 5px;font-weight:800;min-width:0;font-size:14px;transition:background .15s}.options button.selected{border-color:#118bd4;background:#dff3ff;color:#066aa4;box-shadow:inset 0 -3px 0 #b7e3fb}.primary{width:100%;padding:13px;background:linear-gradient(#ffcb35,#ff9d1a);color:#553100;font-weight:950;font-size:22px;border:2px solid #ee9206;border-radius:16px;box-shadow:0 4px 0 #cb6d18;margin-top:8px}.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #cb6d18}.minor{font-size:12px;line-height:1.35;color:#688299;margin-top:12px}.hidden{display:none!important}#hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;align-items:center;gap:12px;pointer-events:none;color:white;z-index:3}.pill{display:flex;align-items:center;gap:6px;background:#175f8fc9;border:2px solid #ffffff77;border-radius:22px;padding:8px 14px;font-weight:900;box-shadow:0 3px 8px #12527633;white-space:nowrap}.pill img{width:25px;height:25px;object-fit:contain}#progress{height:12px;border:2px solid white;border-radius:20px;background:#236e93a8;overflow:hidden;flex:1;max-width:340px;margin:auto}#progress span{display:block;background:linear-gradient(90deg,#ffcf44,#fff38d);height:100%;width:0%;border-radius:20px;transition:width .2s}#hud button{pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:2px solid #ffffffa8;background:#145d8bcc;color:white;font-weight:900;font-size:20px}#hud .toggle{font-size:15px}#notice{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#153c58dd;color:white;max-width:90%;padding:9px 16px;border-radius:18px;font-size:13px;font-weight:700;z-index:5;pointer-events:none;text-align:center}#cameraBox{position:fixed;right:15px;bottom:15px;width:min(200px,28vw);border-radius:13px;border:2px solid white;background:#123b52dd;overflow:hidden;z-index:4}#cameraBox video{display:block;width:100%;transform:scaleX(-1);aspect-ratio:4/3;object-fit:contain}#cameraBox small{display:block;color:#fff;font-size:11px;padding:5px;text-align:center}#overlay{touch-action:pan-y;position:fixed;inset:0;z-index:6;background:#173e73a8;display:grid;place-items:center;padding:18px;overflow:auto}.dialog{width:min(400px,96%);background:white;border:3px solid #d7f4ff;padding:25px;border-radius:24px;text-align:center;box-shadow:0 12px 42px #00214b55}.dialog h2{font-size:30px;margin:0 0 14px;letter-spacing:-.04em;color:#087bc1}.dialog p{font-size:15px;line-height:1.5}.secondary{background:#e6f3fc;border-radius:12px;font-weight:800;padding:12px 18px;margin:10px 5px 0}.dialog .primary{font-size:18px}.cake-preview{width:140px;max-height:140px;object-fit:contain}.camera-guide{font-size:13px;color:#456477}#statusDots{display:flex;justify-content:center;gap:8px;margin:10px 0}#statusDots i{width:15px;height:15px;border-radius:50%;display:block;background:#b6c8d1}#statusDots i.on{background:#54ba45;box-shadow:0 0 0 3px #d5f4c8}#rotationHint{display:none;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#183d60c9;color:#fff;border-radius:12px;padding:6px 12px;font-size:11px;pointer-events:none}
+@media(max-height:540px) and (orientation:landscape){.panel{width:min(680px,87%);padding:12px 20px;display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.panel .heading{grid-column:1/3}.panel .setting{margin:5px 0}.panel .primary,.panel .minor{grid-column:1/3}.panel h1{font-size:32px}.panel .sub{margin:3px 0 5px}.panel .options button{padding:7px}.minor{margin-top:7px}}@media(orientation:portrait){#rotationHint{display:block}#progress{max-width:125px}#hud{gap:6px}.pill{padding:7px 9px;font-size:13px}#hud button{width:37px;height:37px}.panel{padding:18px 20px}#cameraBox{width:120px}}
+
+.heroChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.heroPick{display:grid!important;grid-template-columns:34px 22px minmax(0,1fr);align-items:center;border:1px solid #d5e7f0!important;border-radius:10px;background:#f3f9fb;padding:4px;gap:4px;margin:0!important}.heroPick img{width:30px;height:32px;object-fit:contain}.heroPick span{font-size:11px}.heroPick select{font:inherit;font-size:11px;font-weight:750;border:0;background:#f3f9fb;width:100%;color:#254762;min-width:0}.heroSetting{margin:8px 0}.panel{width:min(540px,100%);padding:19px 25px}.panel .setting{margin:6px 0}.panel .sub{margin:3px 0 10px}.panel h1{font-size:clamp(30px,5.6vw,48px)}.dialog{max-height:94vh;overflow:auto}.dialog .heroChoices{margin:10px 0}#cameraBox{z-index:7}#cameraLabels{position:absolute;inset:0;width:100%;height:calc(100% - 25px);pointer-events:none}.camera-guide{min-height:32px}.dialog .heroPick{grid-template-columns:28px 20px 1fr}.dialog .heroPick img{width:25px;height:30px}
+@media(orientation:portrait){.heroChoices{grid-template-columns:1fr}.heroPick{grid-template-columns:36px 30px 1fr}.heroPick select{font-size:13px}.heroSetting{margin:4px 0}.panel{padding:15px 18px}.panel .options button{padding:7px}}
+@media(max-height:540px) and (orientation:landscape){.panel{width:min(780px,92%);padding:10px 16px}.heroSetting{grid-column:1/3}.heroChoices{grid-template-columns:repeat(4,minmax(0,1fr))}.panel .setting{margin:3px 0}.panel .heading h1{font-size:30px}.dialog .heroChoices{grid-template-columns:repeat(2,minmax(0,1fr))}.panel .minor{font-size:10px}.heroPick select{font-size:10px}.panel .primary{padding:8px}}
+.heroPick span{background:var(--track-color,#2588df);color:white;border-radius:5px;padding:2px;text-align:center}#trackingToggle{width:auto!important;padding:0 10px;font-size:13px!important}#cameraBox{width:min(280px,34vw)}#cameraBox video{aspect-ratio:auto}#cameraLabels{inset:0 0 auto 0;height:auto}#cameraLabel{font-weight:750}
+
+/* Phone-first touch controller. No long-press callout, selection, scrolling, or
+   delayed synthetic click while using a game key. Native menu selects are kept. */
+body.touchPlaying,body.touchPlaying #world, #touch, #touch *{
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;
+ -webkit-tap-highlight-color:transparent;touch-action:none;
+}
+body.touchPlaying #overlay,body.touchPlaying #overlay *{touch-action:manipulation}
+body.touchPlaying #overlay select{touch-action:manipulation}
+body.touchPlaying #rotationHint{display:none}
+#touch{
+ --move-size:clamp(56px,15vw,82px);--action-size:clamp(47px,12vw,68px);--jump-size:clamp(66px,17vw,90px);
+ position:fixed;z-index:4;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));
+ bottom:max(10px,env(safe-area-inset-bottom));display:grid;gap:8px;pointer-events:none;
+}
+#touch .touchToolbar{display:flex;align-items:center;justify-content:center;gap:6px;pointer-events:none;flex-wrap:wrap}
+#touch .playerSwitch{pointer-events:auto;touch-action:manipulation;min-width:45px;height:40px;padding:0 12px;background:#133c5cce;border:1.5px solid #ffffff80;color:#fff;border-radius:14px;font-size:13px;font-weight:850;box-shadow:0 2px 6px #0b315d30}
+#touch .playerSwitch.selected{background:var(--switch-color,#1d8fe0);border:2px solid white;box-shadow:0 0 0 2px #ffffff45}
+#touch .touchDeck{display:grid;gap:7px;pointer-events:none}
+#touch .touchGroup{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:6px;min-width:0;pointer-events:none}
+#touch .directionPad,#touch .actionPad{display:flex;align-items:flex-end;gap:7px;pointer-events:auto;touch-action:none}
+#touch .gameKey{
+ display:flex;flex-flow:column;align-items:center;justify-content:center;
+ width:var(--move-size);height:var(--move-size);min-width:0;flex:none;pointer-events:auto;
+ font-weight:900;font-size:30px;line-height:1;color:white;appearance:none;-webkit-appearance:none;
+ background:color-mix(in srgb,var(--player-color) 83%,#142948);border:2px solid #ffffffac;border-radius:22px;
+ box-shadow:0 4px 0 #172f51aa,0 3px 12px #0b294843;opacity:.91;cursor:pointer;
+}
+#touch .gameKey .keyCaption{font-size:11px;font-weight:900;letter-spacing:.035em;line-height:1.15;pointer-events:none}
+#touch .gameKey .keyGlyph{font-size:28px;line-height:1;pointer-events:none}
+#touch .actionPad .gameKey{width:var(--action-size);height:var(--action-size);font-size:16px;border-radius:20px}
+#touch .actionPad .gameKey[data-action="jump"]{width:var(--jump-size);height:var(--jump-size);border-radius:50%;background:#1d81d5;border-color:#e3f7ff;color:white}
+#touch .actionPad .gameKey[data-action="kick"]{background:#d37826;border-color:#ffe4ad}
+#touch .actionPad .gameKey[data-action="duck"]{background:#3e925a;border-color:#d8ffe2}
+#touch .gameKey.is-held{transform:translateY(3px);box-shadow:0 1px 0 #172f51aa;filter:brightness(1.24);opacity:1}
+#touch .playerBadge{display:none;font-size:12px;color:white;font-weight:900;align-self:center;background:var(--player-color);border:1px solid #fff9;border-radius:8px;padding:5px}
+#touch[data-layout="shared"]{--move-size:clamp(48px,6vw,66px);--action-size:clamp(48px,6vw,62px);--jump-size:clamp(53px,6.5vw,70px)}
+#touch[data-layout="shared"] .touchDeck{grid-template-columns:repeat(2,minmax(0,1fr))}
+#touch[data-layout="shared"] .touchGroup{border:1px solid #ffffff65;background:#112c475e;border-radius:18px;padding:5px}
+#touch[data-layout="shared"] .playerBadge{display:block}
+#touch[data-layout="shared"] .gameKey{border-radius:16px}
+#touch[data-layout="shared"] .keyCaption{font-size:10px}
+#touch[data-layout="shared"] .keyGlyph{font-size:24px}
+@media(max-width:680px){
+ #touch[data-layout="shared"] .touchDeck{grid-template-columns:1fr}
+ #touch[data-layout="shared"] .touchGroup{max-width:100%}
+ #touch[data-layout="shared"] .directionPad,#touch[data-layout="shared"] .actionPad{gap:5px}
+}
+@media(min-width:720px) and (max-height:540px){
+ #touch[data-layout="thumb"] .touchToolbar{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);max-width:45%;gap:4px}
+ #touch[data-layout="thumb"] .playerSwitch{height:38px;min-width:38px;padding:0 8px}
+}
+@media(max-width:365px){
+ #touch{--move-size:53px;--action-size:43px;--jump-size:62px;left:max(6px,env(safe-area-inset-left));right:max(6px,env(safe-area-inset-right))}
+ #touch .directionPad,#touch .actionPad{gap:4px}
+ #touch .gameKey .keyCaption{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){#touch .gameKey.is-held{transform:none}}
+
+
+.levelOptions button{position:relative;overflow:hidden;min-height:59px;display:flex;align-items:flex-end;justify-content:center;padding:0;border-radius:13px;background-size:cover;background-position:center 57%;border:2px solid #c8dfeb;color:#173c56;isolation:isolate;}
+.levelOptions button span{width:100%;background:#f5fbffeb;padding:6px 3px;line-height:1.2;box-shadow:0 -1px 5px #173c561a}
+.levelOptions button.selected{border:3px solid #1688ca;box-shadow:0 2px 0 #1688ca55;}
+.levelOptions .meadowChoice{background-image:linear-gradient(155deg,#48bfff 0 48%,#93d963 49% 70%,#54ad54 71%);}
+.levelOptions .winterChoice{background-image:url('assets/winter-landscape.png');background-color:#c2e5f1;}
+body.winterTheme #menu{background:linear-gradient(100deg,#34577a40,#45618912)}
+body.winterTheme .panel{box-shadow:0 15px 50px #49779d40}
+body.winterTheme h1{color:#357baf;text-shadow:0 3px 0 #d3f2ff}
+body.winterTheme h1 span{color:#bd8f36}
+body.winterTheme .primary{background:linear-gradient(#fff3cc,#d9b66e);border-color:#c3a366;box-shadow:0 4px 0 #ac8542;color:#5b441f;}
+body.winterTheme #touch .actionPad .gameKey[data-action="duck"]{background:#7970b0;border-color:#eee7ff;}
+body.winterTheme #touch .actionPad .gameKey[data-action="kick"]{background:#b88a46;border-color:#fff1cb;}
+body.winterTheme .pill,body.winterTheme #hud button{background:#365b81d9}
+@media(max-height:540px) and (orientation:landscape){.levelSetting{grid-column:1/3}.levelOptions button{min-height:39px}.levelOptions button span{padding:3px}.panel .sub{display:none}.panel .minor{margin-top:3px}}
+
+
+.levelOptions .christmasChoice{background-image:url('assets/christmas-landscape.png');background-color:#d2e9f4}
+.levelOptions button span{font-size:clamp(11px,2.05vw,14px)}
+body.christmasTheme #menu{background:linear-gradient(100deg,#284e6945,#45618910)}
+body.christmasTheme h1 span{color:#c24c44}
+body.christmasTheme .primary{background:linear-gradient(#f7c059,#ef982f);border-color:#d69031;box-shadow:0 4px 0 #a66d2c}
+#touch .actionPad .gameKey.snowKey{background:#326aab;border-color:#e2f6ff;color:#fff;}
+#touch .actionPad .gameKey.snowKey .keyCaption{font-size:11px}
+
+#cameraPreview #cameraBox{position:relative;inset:auto;width:min(100%,240px);margin:5px auto 9px;z-index:auto;box-shadow:0 3px 9px #16394c26} #cameraPreview #cameraBox video{max-height:150px;object-fit:contain} #cameraPreview #cameraLabels{max-height:150px} #setupGuide{overflow-wrap:anywhere} @media(max-height:520px){#cameraPreview #cameraBox{width:min(100%,170px)} #cameraPreview #cameraBox video,#cameraPreview #cameraLabels{max-height:108px}}
+</style><link rel="stylesheet" href="lobby.css"></head><body><canvas id="world" aria-label="Birthday adventure game"></canvas>
+<section id="menu" aria-label="Game lobby">
+  <div class="lobby-shell">
+    <header class="lobby-header">
+      <div class="lobby-brand">
+        <img class="lobby-cake" src="assets/cake.png" alt="">
+        <div><h1>Birthy <span>Mario</span></h1><p class="lobby-greeting">Aarav's birthday adventure</p></div>
+      </div>
+      <div class="lobby-header-actions"><button id="lobbyTV" class="lobby-gear tv-button" type="button" aria-label="TV and AirPlay setup"><span class="tv-icon" aria-hidden="true"></span><span>TV<span class="tv-long"> / AirPlay</span></span></button><button id="lobbySettings" class="lobby-gear" type="button" aria-label="Game settings"><span class="gear-symbol" aria-hidden="true">⚙</span><span class="gear-text">Settings</span></button></div>
+    </header>
+    <main class="lobby-main">
+      <section class="lobby-section lobby-world">
+        <div class="lobby-section-head"><h2>Pick your world</h2></div>
+        <div class="lobby-levels" data-group="level">
+          <button type="button" data-value="meadow" class="world-card selected" aria-pressed="true">
+            <span class="world-image"><img src="assets/reference.png" alt=""><span class="world-check" aria-hidden="true">✓</span></span><span class="world-title">Birthday Meadow</span>
+          </button>
+          <button type="button" data-value="winter" class="world-card" aria-pressed="false">
+            <span class="world-image"><img src="assets/winter-landscape.png" alt=""><span class="world-check" aria-hidden="true">✓</span></span><span class="world-title">Snow Wonderland</span>
+          </button>
+          <button type="button" data-value="christmas" class="world-card" aria-pressed="false">
+            <span class="world-image"><img src="assets/christmas-landscape.png" alt=""><span class="world-check" aria-hidden="true">✓</span></span><span class="world-title">Christmas Village</span>
+          </button>
+          <button type="button" data-value="water" class="world-card" aria-pressed="false">
+            <span class="world-image"><img src="assets/water-landscape.png" alt=""><span class="world-check" aria-hidden="true">✓</span></span><span class="world-title">Coral Coast</span>
+          </button>
+          <button type="button" data-value="fire" class="world-card" aria-pressed="false">
+            <span class="world-image"><img src="assets/fire-landscape.png" alt=""><span class="world-check" aria-hidden="true">✓</span></span><span class="world-title">Lava Workshop</span>
+          </button>
+        </div>
+      </section>
+      <section class="lobby-section lobby-team">
+        <div class="lobby-player-row"><h2>Your team</h2><div class="lobby-segment lobby-count" role="group" aria-label="Number of players" data-group="players"><button data-value="1" aria-pressed="false">1</button><button data-value="2" class="selected" aria-pressed="true">2</button><button data-value="3" aria-pressed="false">3</button><button data-value="4" aria-pressed="false">4</button></div></div>
+        <div id="heroPicks" class="lobby-heroes" data-count="2" aria-label="Choose characters"></div>
+        <h3 class="lobby-mode-title">How to play</h3>
+        <div class="lobby-segment" data-group="mode" role="group" aria-label="Control mode">
+          <button data-value="touch" class="selected control-choice" aria-pressed="true"><span class="control-icon" aria-hidden="true">✋</span><span>Touch</span></button>
+          <button data-value="camera" class="control-choice" aria-pressed="false"><span class="control-icon" aria-hidden="true">◉</span><span>Camera</span></button>
+          <button data-value="keyboard" class="control-choice" aria-pressed="false"><span class="control-icon" aria-hidden="true">⌨</span><span>Keyboard</span></button>
+        </div>
+        <div class="auto-row"><h3>Movement</h3><div class="lobby-segment" data-group="autoRun" role="group" aria-label="Movement mode"><button data-value="off" class="selected" aria-pressed="true">Manual</button><button data-value="on" aria-pressed="false">Auto-run</button></div></div>
+      </section>
+    </main>
+    <footer class="lobby-footer"><div id="lobbySummary" class="lobby-summary">Slow speed · 2 players</div><button class="primary" id="play" disabled>Loading artwork…</button></footer>
+  </div>
+  <div class="lobby-modal hidden" id="heroModal" role="dialog" aria-modal="true" aria-labelledby="heroModalTitle">
+    <div class="lobby-modal-panel">
+      <header class="lobby-modal-head"><h2 id="heroModalTitle">Choose a character</h2><button class="lobby-close" id="closeHeroModal" aria-label="Close character chooser">×</button></header>
+      <div id="heroRoster" class="lobby-roster"></div>
+    </div>
+  </div>
+  <div class="lobby-modal hidden" id="tvModal" role="dialog" aria-modal="true" aria-labelledby="tvModalTitle">
+    <div class="lobby-modal-panel tv-panel">
+      <header class="lobby-modal-head"><h2 id="tvModalTitle">Play on your TV</h2><button class="lobby-close" id="closeTVModal" aria-label="Close TV setup">×</button></header>
+      <div class="lobby-config">
+        <div class="config-setting"><h3>Clean TV view</h3><div class="lobby-segment" data-group="tvView" role="group" aria-label="TV view"><button data-value="on" class="selected" aria-pressed="true">On</button><button data-value="off" aria-pressed="false">Off</button></div><p class="lobby-help">In Camera mode, only stars, progress, tracking status and essential buttons remain on the game screen.</p></div>
+        <ol class="tv-steps"><li>Open Birthy Mario directly in Safari and rotate the iPhone sideways.</li><li>Open Control Center, select Screen Mirroring, then your Apple TV.</li><li>Place the phone securely facing the players. Keep everyone's full body visible.</li></ol>
+        <button class="lobby-done" id="tvCamera">Use camera &amp; TV view</button>
+        <button type="button" class="tv-secondary" id="tvFullscreen">Enter full screen</button>
+        <p id="tvFullscreenStatus" class="lobby-help" role="status">For fewer browser controls on iPhone, Safari’s Add to Home Screen option can open the game as a standalone app where supported.</p>
+      </div>
+    </div>
+  </div>
+  <div class="lobby-modal hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="lobby-modal-panel" style="max-width:440px">
+      <header class="lobby-modal-head"><h2 id="settingsModalTitle">Game settings</h2><button class="lobby-close" id="closeSettingsModal" aria-label="Close settings">×</button></header>
+      <div class="lobby-config">
+        <div class="config-setting"><h3>Run speed</h3><div class="lobby-segment" data-group="speed" role="group" aria-label="Run speed"><button data-value="slow" class="selected" aria-pressed="true">Slow</button><button data-value="normal" aria-pressed="false">Normal</button><button data-value="fast" aria-pressed="false">Fast</button></div></div>
+        <div class="config-setting"><h3>Camera play position</h3><div class="lobby-segment" data-group="position" role="group" aria-label="Camera play position"><button data-value="couch" aria-pressed="false">Couch</button><button data-value="standing" class="selected" aria-pressed="true">Standing</button></div><p class="lobby-help">Standing: walk in place, jump, lift a knee to kick, duck. Couch: lean to move, raise a hand to jump.</p></div>
+        <button class="lobby-done" id="doneSettings">Done</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="hud" class="hidden"><div class="pill"><span style="color:#ffd83e;font-size:24px">★</span><span id="score">0</span></div><div id="progress" aria-label="Level progress"><span></span></div><div class="pill" id="playerCount">2P</div><button class="toggle hidden" id="trackingToggle" aria-label="Show tracked bodies">0/2</button><button class="toggle" id="mute" aria-label="Toggle sound">♪</button><button class="toggle" id="fullscreen" aria-label="Full screen">⛶</button><button id="pause" aria-label="Pause">Ⅱ</button></div><div id="touch" class="hidden"></div><div id="notice" class="hidden"></div><div id="cameraBox" class="hidden"><video id="camera" autoplay muted playsinline></video><canvas id="cameraLabels" width="160" height="100" aria-hidden="true"></canvas><small id="cameraLabel">Camera setup</small></div><div id="overlay" class="hidden"></div><div id="rotationHint">Rotate for a wider TV-style game view</div>
+<script type="module" src="game.js?v=13"></script></body></html>
