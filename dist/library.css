@@ -1,0 +1,37 @@
+#menu.browsing .lobby-shell,#menu .arcade-cards,#menu .lobby-world>.lobby-section-head:first-child,#library [hidden],#library[hidden]{display:none!important}
+#backLibrary{font:600 15px system-ui;background:#ffffff16;color:white;border:none;border-radius:24px;padding:9px 14px;white-space:nowrap}
+#library{position:absolute;inset:0;background:#f5f5f7;color:#19191c;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;font:500 16px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;text-align:left;letter-spacing:-.02em}
+#library *{box-sizing:border-box;text-shadow:none}
+#library :is(a,button){display:block;cursor:pointer;min-width:0;height:auto;padding:0;text-align:left;font:inherit;box-shadow:none;color:inherit;border:none;text-decoration:none;background:none;touch-action:manipulation}
+#library .shelf{width:min(92%,1190px);margin:auto;padding:env(safe-area-inset-top) 0 max(64px,env(safe-area-inset-bottom))}
+#library :is(header,.mark,label,#air,.filter,nav){display:flex;align-items:center;gap:10px}
+#library header{height:82px;gap:18px}
+#library .mark{font-size:25px;font-weight:750;letter-spacing:-.055em;margin-right:auto}
+#library label,#library #air{background:#e8e8ed;color:#62626a;padding:10px 15px;border-radius:24px;font:550 14px system-ui}
+#library #air{color:#1462cb;background:#e3edfc}
+#library input{color:#202026;background:none;border:none;outline:0;width:170px;font:400 16px system-ui;user-select:text;-webkit-user-select:text}
+#library label:focus-within{outline:2px solid #007aff}
+#library .spot{display:flex;align-items:center;overflow:hidden;border-radius:30px;min-height:clamp(300px,32vw,415px);padding:4% 5%;color:white;background:linear-gradient(90deg,#071828e6, #10233270 42%,transparent 75%),url(games/wake/cover.webp) 55% 57%/cover;box-shadow:0 8px 24px #18344b12}
+#library .spot small{font-weight:700;letter-spacing:.1em;font-size:12px;color:#c6efff}
+#library .spot h2{font:750 clamp(42px,5vw,74px)/1 system-ui;letter-spacing:-.062em;margin:14px 0;color:white}
+#library .spot p{font-size:clamp(15px,1.4vw,19px);line-height:1.44;margin:0 0 26px;color:#fffffff0}
+#library .spot b{display:inline-block;background:white;color:#121823;padding:13px 24px;border-radius:40px;font-size:15px}
+#library .filter{margin:32px 0 20px;justify-content:space-between;flex-wrap:wrap}
+#library .filter h2{font:740 30px system-ui;letter-spacing:-.045em;color:#19191c;margin:0}
+#library nav{gap:4px;flex-wrap:wrap}
+#library nav button{padding:8px 15px;border-radius:24px;color:#53535b;font-size:14px;font-weight:600}
+#library nav [aria-pressed=true]{color:white;background:#1d1d20}
+#shelfGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+#library #shelfGrid>*{align-self:start;letter-spacing:-.025em;font-weight:660;font-size:17px;border-radius:16px}
+#shelfGrid img{display:block;width:100%;aspect-ratio:1.69;object-fit:cover;background:#dce6f0;border-radius:19px;box-shadow:0 4px 12px #0f274d0d;margin-bottom:11px;transition:transform .2s}
+#shelfGrid small{display:block;color:#696972;font-size:13px;font-weight:450;letter-spacing:0;margin-top:4px}
+@media(hover:hover){#shelfGrid :is(a,button):hover img{transform:translateY(-4px)}}
+@media(max-width:940px){#shelfGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:660px){
+#library header{gap:8px;height:68px}#library #air span{display:none}#library #air{padding:9px}#library .mark{font-size:20px;gap:6px}#library .mark svg{width:29px}
+#library label{padding:9px;gap:4px}#library input{width:26vw;font-size:14px}
+#library .spot{border-radius:23px;min-height:330px;align-items:end;padding:22px;background:linear-gradient(0deg,#071828ed,transparent 82%),url(games/wake/cover.webp) 70% center/cover}
+#library .spot h2{font-size:39px;margin:6px 0}#library .spot p{font-size:14px;margin-bottom:14px}
+#library .filter{margin:19px 0 15px}#library nav{gap:1px}#library nav button{font-size:12px;padding:7px 8px}#shelfGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px}#library #shelfGrid>*{font-size:15px}#shelfGrid small{font-size:12px}#shelfGrid img{border-radius:14px;margin-bottom:7px}
+#menu .lobby-cake,#menu .lobby-greeting{display:none}
+}

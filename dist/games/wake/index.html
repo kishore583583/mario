@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Alpine Wake · Birthy</title><link rel="stylesheet" href="../play-controls.css"><link rel="stylesheet" href="../ridge/coach.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#142839;color:white;font:550 16px -apple-system,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+section,canvas{position:fixed;inset:0;width:100%;height:100%}section{display:grid;place-items:center;overflow:auto;padding:20px;background:#081927b8}button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none;touch-action:manipulation}
+button{background:#172c3fdd;padding:12px;border-radius:15px;border:1px solid #ffffff52;font-weight:650}
+button[aria-pressed=true],.go{background:#fff;color:#162334}
+nav{display:flex;gap:7px}nav button{flex:1}small{display:block;color:#ffcf97;font-size:12px;letter-spacing:.1em;margin:16px 0 6px;text-transform:uppercase}#menu{justify-items:start;padding-left:6vw;background:linear-gradient(90deg,#071626fa,#0b2137c4 31%,transparent 80%),url(cover.webp) 68% center/cover}
+h1{font:800 clamp(42px,6vw,78px)/1 system-ui;letter-spacing:-.07em;margin:30px 0 14px}main{width:min(89vw,465px)}p{line-height:1.42;color:#ebf1f6;font-size:14px}.go{width:100%;border:0;background:#ff952f;color:#241502;padding:15px 24px;margin:12px 0;border-radius:32px}article{text-align:center;width:min(92vw,450px)}video{width:100%;max-height:46vh;transform:scaleX(-1)}#play{display:flex;background:none;padding:0;overflow:hidden;touch-action:none}aside{position:relative;flex:1;height:100%;padding:14px}aside div{font-size:clamp(12px,1.4vw,17px);padding:10px 14px;background:#0c1a28bf;border-radius:15px;width:fit-content}aside+aside div{margin-left:auto;margin-right:44px}aside b{display:block;color:#ffae60}aside+aside b{color:#70fffb}progress{display:block;accent-color:#fe9a44;width:100%;height:6px;margin-top:5px}
+aside button{position:absolute;bottom:6%;left:6%;background:#0c1a28aa;touch-action:none;border-radius:30px;font-size:14px;min-width:76px}aside+aside button,aside:only-of-type button{left:auto;right:6%}
+#pause{position:absolute;right:8px;top:14px;padding:9px}#call{position:absolute;left:50%;top:25%;transform:translateX(-50%);text-shadow:0 2px 12px #0b243b;color:white;font-size:clamp(22px,4vw,56px);font-weight:850;pointer-events:none;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:650px){#menu{background-image:linear-gradient(#09172563,#07192afc 65%),url(cover.webp)}aside{padding:6px}aside div{padding:8px;font-size:11px}#pause{top:6px}#call{top:21%}}
+@media(max-height:570px){#menu{padding:8px 4vw}h1{font-size:37px;margin:6px 0}small{margin:4px 0}button,.go,#controlRow button{padding:6px;min-height:30px;font-size:13px}p,#instructions,.go{margin:5px 0;font-size:12px}}
+</style></head><body><canvas id="lake"></canvas>
+<section id="menu"><main><a href="../../">‹　Birthy Games</a><h1>Alpine Wake</h1>
+<p>Beat the fleet to the finish. Hit teal arrows for speed, launch off orange ramps and dodge the rocks.</p>
+<small>Course</small><nav id="course"><button>Maple Sound</button><button>Harbor Run</button></nav>
+<small>Drivers</small><nav id="drivers"><button>Solo</button><button>2P · One screen</button></nav>
+<small>Controls</small><div id="controlRow"></div><p id="instructions"></p>
+<button class="go" id="start" disabled>Start race</button></main></section>
+<section id="lesson" hidden><article><div id="demo"></div><button id="ready" class="go">I'm ready</button><button class="back">Back</button></article></section>
+<section id="setup" hidden><article><video id="cam" autoplay muted playsinline></video><p id="guide"></p><button id="fallback">Use touch</button> <button class="back">Back</button></article></section>
+<section id="play" hidden><button id="pause" aria-label="Pause">Ⅱ</button><span id="call"></span></section>
+<section id="stop" hidden><article><small id="route"></small><h2 id="result"></h2><p id="stats"></p><button id="resume" class="go">Resume</button><button id="again">Race again</button> <button class="back">Courses</button></article></section>
+<script type="module" src="game.js?v=65"></script></body></html>

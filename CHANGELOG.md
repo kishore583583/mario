@@ -6,3 +6,7 @@
 - Backup audit · 2026-12-31 · ChatGPT restored production V64, verified 255 tracked files and passed 197 tests. No gameplay changes. Release IDs and pending work are recorded separately.
 
 - 2026-12-31 UTC · ChatGPT · GitHub import of Sites commit 4af1d7a7444d4b83b15a9b115ae4afd96aa465d8 with 197 passing tests. Previous GitHub main 5fc199ce91b96aa3defb9c0c18277aedfd54cf7c. No hosting change.
+
+## V65 • Alpine Wake and game library
+
+Added two speedboat courses for one or two players, shared controls, search and filters. Verified 202 tests. Roll back to Sites V64 or GitHub b81122e156f54dfccf604b2461e2988e83a2bbcd if needed.
