@@ -1,0 +1,2 @@
+# Birthy status
+Reported release: Night Surge V64; 54/54 tests previously reported, not independently verified. Next feature: V65. Existing site: https://birthy-mario-adventure.qysnsx888b.chatgpt.site/ . This repository baseline 5fc199ce91b96aa3defb9c0c18277aedfd54cf7c is not verified V64. Collaboration repository pkreddy583-collab/Mario-collabration write denied 403. Vercel project not located. Recover exact source, assets and tests before migration. Governance branch only; no game changes. Agent: ChatGPT, 2026-12-31.
