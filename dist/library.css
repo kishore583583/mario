@@ -11,7 +11,7 @@
 #library #air{color:#1462cb;background:#e3edfc}
 #library input{color:#202026;background:none;border:none;outline:0;width:170px;font:400 16px system-ui;user-select:text;-webkit-user-select:text}
 #library label:focus-within{outline:2px solid #007aff}
-#library .spot{display:flex;align-items:center;overflow:hidden;border-radius:30px;min-height:clamp(300px,32vw,415px);padding:4% 5%;color:white;background:linear-gradient(90deg,#071828e6, #10233270 42%,transparent 75%),url(games/wake/cover.webp) 55% 57%/cover;box-shadow:0 8px 24px #18344b12}
+#library .spot{display:flex;align-items:center;overflow:hidden;border-radius:30px;min-height:clamp(300px,32vw,415px);padding:4% 5%;color:white;background:linear-gradient(90deg,#071828e6, #10233270 42%,transparent 75%),url(games/prism/cover.webp) 55% 57%/cover;box-shadow:0 8px 24px #18344b12}
 #library .spot small{font-weight:700;letter-spacing:.1em;font-size:12px;color:#c6efff}
 #library .spot h2{font:750 clamp(42px,5vw,74px)/1 system-ui;letter-spacing:-.062em;margin:14px 0;color:white}
 #library .spot p{font-size:clamp(15px,1.4vw,19px);line-height:1.44;margin:0 0 26px;color:#fffffff0}
@@ -30,7 +30,7 @@
 @media(max-width:660px){
 #library header{gap:8px;height:68px}#library #air span{display:none}#library #air{padding:9px}#library .mark{font-size:20px;gap:6px}#library .mark svg{width:29px}
 #library label{padding:9px;gap:4px}#library input{width:26vw;font-size:14px}
-#library .spot{border-radius:23px;min-height:330px;align-items:end;padding:22px;background:linear-gradient(0deg,#071828ed,transparent 82%),url(games/wake/cover.webp) 70% center/cover}
+#library .spot{border-radius:23px;min-height:330px;align-items:end;padding:22px;background:linear-gradient(0deg,#071828ed,transparent 82%),url(games/prism/cover.webp) 70% center/cover}
 #library .spot h2{font-size:39px;margin:6px 0}#library .spot p{font-size:14px;margin-bottom:14px}
 #library .filter{margin:19px 0 15px}#library nav{gap:1px}#library nav button{font-size:12px;padding:7px 8px}#shelfGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px}#library #shelfGrid>*{font-size:15px}#shelfGrid small{font-size:12px}#shelfGrid img{border-radius:14px;margin-bottom:7px}
 #menu .lobby-cake,#menu .lobby-greeting{display:none}

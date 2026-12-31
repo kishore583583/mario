@@ -10,3 +10,7 @@
 ## V65 • Alpine Wake and game library
 
 Added two speedboat courses for one or two players, shared controls, search and filters. Verified 202 tests. Roll back to Sites V64 or GitHub b81122e156f54dfccf604b2461e2988e83a2bbcd if needed.
+
+## V66 • Prism Strike and AirPlay navigation
+
+ChatGPT • 2026-12-31 UTC • Sites 37ab14429d79c28cb0a19183b7cb6403f99649c4. Two worlds, shared-screen hand and touch combat, fist and dwell selection. 211 tests passed. Physical camera and AirPlay checks pending. Roll back to Sites V65 or GitHub 4457ba32f6a82598ee4f7385347137af7b1ed23e.

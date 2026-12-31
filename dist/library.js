@@ -3,7 +3,7 @@
  const groups=['All','Racing','Adventure','Sports','Creative']
  const list=[...get('.arcade-cards').children].map((el,i)=>{
   const title=el.querySelector('span').firstChild.textContent.trim()
-  return {el,title,group:groups[[1,2,2,1,1,3,3,4,2,2,1,3,2,4][i]],i}
+  return {el,title,group:groups[[2,1,2,2,1,1,3,3,4,2,2,1,3,2,4][i]],i}
  })
  const grid=get('#shelfGrid')
  let selected='All',last
@@ -11,7 +11,7 @@
   const q=search.value.trim().toLowerCase()
   home.querySelector('.spot').hidden=!!q||selected!=='All'
   grid.replaceChildren()
-  for(const item of [...list].sort((a,b)=>[9,10,11,12,1,2,3,4,5,6,7,8,13,0].indexOf(a.i)-[9,10,11,12,1,2,3,4,5,6,7,8,13,0].indexOf(b.i))){
+  for(const item of [...list].sort((a,b)=>[1,10,11,12,13,2,3,4,5,6,7,8,9,14,0].indexOf(a.i)-[1,10,11,12,13,2,3,4,5,6,7,8,9,14,0].indexOf(b.i))){
    const {el,title,group,i}=item
    if(!i&&!q&&selected==='All'||selected!=='All'&&selected!==group||!title.toLowerCase().includes(q))continue
    const tile=document.createElement(el.href?'a':'button')

@@ -1498,6 +1498,7 @@ function render(){
 }
 let renderFps=60,renderFrameCount=0,renderFpsAt=performance.now();
 function loop(now){
+ if(state==='menu'&&document.getElementById('menu')?.classList.contains('browsing')){last=now;requestAnimationFrame(loop);return}
  const dt=Math.max(0,(now-last)/1000);last=now;
  renderFrameCount++;if(now-renderFpsAt>=500){renderFps=Math.round(renderFrameCount*1000/(now-renderFpsAt));renderFrameCount=0;renderFpsAt=now;}
  // Preserve real-time movement across occasional slow frames without oversized physics steps.

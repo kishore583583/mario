@@ -1,6 +1,6 @@
 {
   "name": "birthy-mario-adventure",
-  "version": "65.0.0",
+  "version": "66.0.0",
   "private": true,
   "type": "module",
   "scripts": {
