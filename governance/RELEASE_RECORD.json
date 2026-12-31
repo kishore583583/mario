@@ -1,9 +1,15 @@
 {
-  "version": "V66",
+  "version": "V67",
   "state": "Sites published",
   "projectId": "appgprj_6b26ab08216c8191b5ce67f48ff8e1fe",
   "productionUrl": "https://birthy-mario-adventure.qysnsx888b.chatgpt.site",
   "versions": [
+    {
+      "version": 67,
+      "commit": "eabf1146765d9b6d4e63b6e01067ff29ff8a0940",
+      "deployment": "appgdep_6b36af146be88191840d2f3fc3198c65",
+      "versionId": "appgprj_6b26ab08216c8191b5ce67f48ff8e1fe~appgver_0501eb069b748191ab355c7454a2acf3"
+    },
     {
       "version": 66,
       "commit": "37ab14429d79c28cb0a19183b7cb6403f99649c4",
@@ -48,7 +54,7 @@
     }
   ],
   "tests": {
-    "passed": 211,
+    "passed": 221,
     "failed": 0,
     "node": "24.24.0"
   },
@@ -59,8 +65,8 @@
   "github": {
     "repository": "kishore583583/mario",
     "branch": "main",
-    "releaseBranch": "V66",
-    "previousMain": "4457ba32f6a82598ee4f7385347137af7b1ed23e",
-    "sourceTree": "c5dba947fe49ea68ceff14e5122018e74e953fd4"
+    "releaseBranch": "V67",
+    "previousMain": "74a3d94ef3ea202f5b54dec6ee13e874bc5acdae",
+    "sourceTree": "be531710c07cd7880da88bf945ed181de5b71c74"
   }
 }

@@ -14,3 +14,7 @@ Added two speedboat courses for one or two players, shared controls, search and 
 ## V66 • Prism Strike and AirPlay navigation
 
 ChatGPT • 2026-12-31 UTC • Sites 37ab14429d79c28cb0a19183b7cb6403f99649c4. Two worlds, shared-screen hand and touch combat, fist and dwell selection. 211 tests passed. Physical camera and AirPlay checks pending. Roll back to Sites V65 or GitHub 4457ba32f6a82598ee4f7385347137af7b1ed23e.
+
+## V67 • Prism Strike swing and piercing
+
+ChatGPT • 2026-12-31 UTC • Sites eabf1146765d9b6d4e63b6e01067ff29ff8a0940. Independent blade momentum, wrist tilt, directional slices, thrusts, particle bursts and sound. 221 tests passed. Physical camera and AirPlay audio checks pending. Roll back to Sites V66 or GitHub 74a3d94ef3ea202f5b54dec6ee13e874bc5acdae.

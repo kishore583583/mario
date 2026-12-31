@@ -96,7 +96,12 @@ function loop(t){
  if(video.currentTime===vt){if(t-last>600)clear();if(t-last>6000)fail();return}
  vt=video.currentTime;last=t
  let points
- try{points=task.detectForVideo(video,t).landmarks.map(l=>handSignal(l,video.videoWidth/video.videoHeight)).filter(Boolean).map(p=>({x:p.x,y:p.y,closed:p.shape==='duck'}))}catch{return fail()}
+ try{points=task.detectForVideo(video,t).landmarks.map(l=>{
+  const aspect=video.videoWidth/video.videoHeight,p=handSignal(l,aspect)
+  if(!p)return null
+  const dx=(l[0].x-l[9].x)*aspect,dy=l[0].y-l[9].y
+  return {x:p.x,y:p.y,closed:p.shape==='duck',tilt:Math.atan2(dx,Math.max(.012,dy)),span:Math.hypot(dx,dy)}
+ }).filter(Boolean)}catch{return fail()}
  if(game){clear();window.dispatchEvent(new CustomEvent('palms',{detail:points}));return}
  const hand=owner(points,prev,t)
  if(!hand){clear();state={lock:state.lock,until:state.until};msg.textContent='P1 · Raise one hand on the left';lost=t;return}

@@ -19,15 +19,32 @@ export function tick(r,dt,blades,effect){
   const f=b.u*b.u
   b.p={x:.5+(b.x-.5)*f+.055*Math.sin(b.i+b.u*8)*b.u,y:.46+(b.y-.46)*f+.048*Math.cos(b.u*9+b.i)*b.u}
   b.size=.012+.106*f
-  if(b.u>.53&&b.hurt<=0)for(const [i,s] of blades.entries()){
-   const scale=p=>({x:p.x*(s.sx||1),y:p.y*(s.sy||1)})
-   if(!s.live||Math.min(distance(scale(b.p),scale(s.tip),scale(s.old)),distance(scale(b.p),scale(s.tip),scale(s.base)))>b.size+.018)continue
-   if(b.heavy){b.heavy=false;b.hurt=.24;effect(b,'shield',i)}
-   else{b.dead=true;r.points[i]+=100+10*Math.min(10,r.streak++);effect(b,'hit',i)}
-   break
+  if(b.u>.53&&b.hurt<=0){
+   const contact=blades.map((s,i)=>strike(s,b,i)).filter(Boolean).sort((a,b)=>a.dist-b.dist||b.force-a.force)[0]
+   if(contact){
+    const {i}=contact
+    b.cut=contact
+    if(b.heavy){b.heavy=false;b.hurt=.24;effect(b,'shield',i)}
+    else{b.dead=true;r.points[i]+=100+10*Math.min(10,r.streak++);effect(b,'hit',i)}
+   }
   }
   if(!b.dead&&b.u>1.1){b.dead=true;r.streak=0;r.life=Math.max(0,r.life-1);effect(b,'miss')}
  }
  r.bots=r.bots.filter(b=>!b.dead)
  r.over=!r.life||r.sent===r.total&&!r.bots.length
+}
+// Sweep the entire cutting edge, ignoring the grip. Substeps cover low frame rates.
+export function strike(s,b,i){
+ if(!s.live)return
+ const scale=p=>({x:p.x*(s.sx||1),y:p.y*(s.sy||1)})
+ const path=s.path||[{a:s.base,b:s.old},{a:s.base,b:s.tip}]
+ const center=scale(b.p)
+ let dist=Infinity,angle=0
+ for(let j=1;j<path.length;j++){
+  const a=scale(path[j].a),tip=scale(path[j].b),old=scale(path[j-1].b)
+  const grip={x:a.x+.16*(tip.x-a.x),y:a.y+.16*(tip.y-a.y)}
+  const d=s.pierce?distance(center,tip,old):Math.min(distance(center,tip,old),distance(center,grip,tip))
+  if(d<dist){dist=d;angle=Math.atan2(tip.y-old.y,tip.x-old.x)}
+ }
+ if(dist<=b.size+.016)return {i,dist,angle,force:Math.min(1,(s.speed||1)/3),pierce:!!s.pierce}
 }
