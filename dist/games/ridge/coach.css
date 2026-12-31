@@ -1,0 +1,26 @@
+#lesson{background:linear-gradient(#071527ad,#081320df),url(fall-ride.webp) 68% center/cover;padding:10px}
+#lesson article{width:min(560px,95vw);background:linear-gradient(140deg,#183650f7,#0c1829fa);border:1px solid #94abc15e;box-shadow:0 14px 50px #0006;border-radius:24px;padding:clamp(12px,3vh,26px)}
+#lesson small{margin:0;color:#ffbd77}
+#lesson h2{font-size:clamp(22px,4vh,32px);letter-spacing:-.04em;margin:2px 0 12px}
+.poses{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.poses>div{background:#ffffff0b;border-radius:15px;padding:6px 0 12px;color:#6de2da}
+.poses>div:nth-child(2){color:#ff934e;background:#ff983317}
+.poses svg{width:100%;height:clamp(84px,18vh,135px);display:block}
+.poses b{display:block;font-size:clamp(12px,3.45vw,17px);white-space:nowrap;color:white}
+.poses span{font-size:12px}
+#lesson p{font-size:14px;line-height:1.45;margin:14px 0;color:#dfe8f1}
+#lesson nav button{min-height:44px;flex:1;margin:0}
+#lesson nav .go{flex:2}
+.turn:not(.face) .upper{transform-origin:60px 75px;animation:lean 2.1s ease-in-out infinite}
+.turn.face .head{transform-origin:60px 44px;animation:lean 2.1s ease-in-out infinite}
+.action.standing .figure{animation:hop 1.65s ease-in-out infinite;transform-origin:60px 105px}
+.action.couch .arm{animation:raise 1.85s ease-in-out infinite;transform-origin:69px 52px}
+.finger{animation:tap 1.45s ease-in-out infinite}
+.ripple{animation:ring 1.45s ease-out infinite;transform-origin:60px 52px}
+@keyframes lean{0%,12%,100%{transform:rotate(0)}42%,70%{transform:rotate(var(--turn))}}
+@keyframes raise{0%,10%,100%{transform:rotate(0)}40%,72%{transform:rotate(-115deg)}}
+@keyframes hop{0%,80%,100%{transform:none}17%,69%{transform:scaleY(.87)}42%,48%{transform:translateY(-19px)}}
+@keyframes tap{0%,90%,100%{transform:translateY(9px)}35%,54%{transform:none}}
+@keyframes ring{0%,35%{opacity:0;transform:scale(.3)}40%{opacity:1}86%,100%{opacity:0;transform:scale(1.26)}}
+@media(max-height:470px){#lesson h2{margin:0 0 3px;font-size:21px}#lesson p{font-size:12px;margin:6px 0}.poses>div{padding:0 0 5px}.poses svg{height:clamp(65px,24vh,98px)}.poses span{display:none}.poses b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.poses *{animation:none!important}.turn:not(.face) .upper,.turn.face .head{transform:rotate(var(--turn))}.action.couch .arm{transform:rotate(-115deg)}.action.standing .figure{transform:translateY(-18px)}}

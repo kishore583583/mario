@@ -1,0 +1,5 @@
+#controlRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:min(100%,465px)}
+#controlRow button{font:700 clamp(12px,1.85vw,15px) system-ui;white-space:nowrap;padding:10px 1px;min-height:42px;touch-action:manipulation}
+#instructions{font-size:14px;line-height:1.4;max-width:470px;margin:6px 0 9px}
+#controlRow button:not([aria-pressed=true]){color:white;background:#143149ed;border:1px solid #ffffff40}
+#controlRow button[aria-pressed=true]{color:#122737;background:#ffdf95}

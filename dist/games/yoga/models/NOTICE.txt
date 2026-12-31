@@ -1,0 +1,6 @@
+Anatomical mesh, age/sex morphs and skinning weights derived from MakeHuman Community (CC0), https://github.com/makehumancommunity/makehuman.
+Base: makehuman/data/3dobjs/base.obj; rig: makehuman/data/rigs/default.mhskel and default_weights.mhw; targets: makehuman/data/targets/macrodetails/asian-{male,female}-{young,child}.target.
+Copyright holders at CC0 release: Data Collection AB, Joel Palmius, Jonas Hauquier; macro targets originated with Manuel Bastioni.
+Original assets explicitly released under CC0; see https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md and https://creativecommons.org/publicdomain/zero/1.0/.
+Derived fitted clothing, simplified bones, shader, coloring and motion code are original to Family Yoga Studio.
+No actual family photo or identifiable likeness was used.

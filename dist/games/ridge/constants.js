@@ -1,0 +1,37 @@
+// Downhill by Yohann Calpu, MIT. See LICENSE.txt.
+export const M = 95;
+export const G = 9.81;
+export const CRR_TRAIL = 0.012;
+export const CRR_OFF = 0.03;
+export const SHOULDER = 4;
+export const SHOULDER_BLEND = 4;
+export const OUT_OF_BOUNDS = 24;
+export const MU_TRAIL = 0.65;
+export const MU_OFF = 0.5;
+export const LOAD_PROBE = 3;
+export const LOAD_MIN = 0.5;
+export const LOAD_MAX = 1.6;
+export const LOAD_TAU = 0.15;
+export const RHO = 1.2;
+export const CDA = 0.36;
+export const PEDAL_POWER = 500;
+export const PEDAL_FMAX = 300;
+export const BOOST_ACCEL = 6;
+export const HOP_SPEED = 4.5;
+export const JUMP_BUFFER_TIME = 0.15;
+export const COYOTE_TIME = 0.1;
+export const WHEELBASE = 1.15;
+export const STEER_MAX_LOW = 0.5;
+export const STEER_OVERDEMAND = 1.1;
+export const STEER_SLEW = 2.5;
+export const STEER_RETURN = 4;
+export const BRAKE_RAMP = 0.3;
+export const WASHOUT_RATIO = 1.25;
+export const WASHOUT_TIME = 0.3;
+export const WASHOUT_MIN_SPEED = 6;
+export const HEAVY_LANDING_VN = 7;
+export const AIR_EPS = 0.05;
+export const BIKE_RADIUS = 0.35;
+export const OBSTACLE_CRASH_SPEED = 3;
+export const DT = 1 / 120;
+

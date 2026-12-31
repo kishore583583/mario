@@ -1,0 +1,54 @@
+{
+  "version": "V64",
+  "state": "Sites published and restored",
+  "projectId": "appgprj_6b26ab08216c8191b5ce67f48ff8e1fe",
+  "productionUrl": "https://birthy-mario-adventure.qysnsx888b.chatgpt.site",
+  "versions": [
+    {
+      "version": 64,
+      "commit": "4af1d7a7444d4b83b15a9b115ae4afd96aa465d8",
+      "deployment": "appgdep_6b3682ed4b1c8191a6e64aa95e028aad",
+      "versionId": "appgprj_6b26ab08216c8191b5ce67f48ff8e1fe~appgver_46e4e53e35a48191b69e23b42618555b"
+    },
+    {
+      "version": 63,
+      "commit": "1372d7db0bbf11ff4e61bcb13825ce9e02f93629",
+      "deployment": "appgdep_6b367cafe8388191ba4a7f7d4cb2815b",
+      "versionId": "appgprj_6b26ab08216c8191b5ce67f48ff8e1fe~appgver_d6fc0cd3a6f48191aa5cf35b57f8f14e"
+    },
+    {
+      "version": 62,
+      "commit": "67ecf5e4b67b844625be2d56b1a63958bef732b7",
+      "deployment": "appgdep_6b367b201cb88191adfc6167e12b3db2",
+      "versionId": "appgprj_6b26ab08216c8191b5ce67f48ff8e1fe~appgver_8d12c6c0261c8191bccfde005f138078"
+    },
+    {
+      "version": 61,
+      "commit": "701b82f3464b7b2780e4958b2e640b74509f6c63",
+      "deployment": "appgdep_6b3678aaa1a08191901624cb16505d69",
+      "versionId": "appgprj_6b26ab08216c8191b5ce67f48ff8e1fe~appgver_260416d3d8a481919528ffc45a05d744"
+    },
+    {
+      "version": 60,
+      "commit": "3c865e88ad1dc629b2fd59f9c15ad912b8edac22",
+      "deployment": "appgdep_6b3675189e7881919236838f8ace0c98",
+      "versionId": "appgprj_6b26ab08216c8191b5ce67f48ff8e1fe~appgver_d734d72203608191ad598210e88cbe83"
+    }
+  ],
+  "tests": {
+    "passed": 197,
+    "failed": 0,
+    "node": "24.24.0"
+  },
+  "pending": [
+    "Confirm Vercel team and preview separately before migration",
+    "Verify motion, touch and mirroring on physical devices"
+  ],
+  "github": {
+    "repository": "kishore583583/mario",
+    "branch": "main",
+    "releaseBranch": "V64",
+    "previousMain": "5fc199ce91b96aa3defb9c0c18277aedfd54cf7c",
+    "sourceTree": "5578affc37284e2d3d7386178bbab6b0a7262be2"
+  }
+}

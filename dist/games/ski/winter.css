@@ -1,0 +1,30 @@
+#vista{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:#071731 url('castle.png') 70% center / cover no-repeat}
+#vista i{position:absolute;left:-80px;right:-80px;top:-400px;bottom:0;animation:drift 12s linear infinite;background-size:400px 400px}
+@keyframes drift{from{transform:translate3d(-45px,0,0)}to{transform:translate3d(45px,400px,0)}}
+#menu,#setup,#finish{background:linear-gradient(90deg,#031124ed,#04152abf 30%,#05182c33 64%,transparent);text-shadow:0 2px 10px #031226;gap:clamp(6px,1.2vh,14px)}
+#menu h1{font-size:clamp(38px,6vw,88px);text-shadow:0 4px 25px #00132a}
+#menu small,#finish small{color:#ffda92}
+#menu button,#menu #controlRow button{border:1px solid #b4d8ff40;background:#071d35e8;color:#e9f6ff;padding:11px 17px;border-radius:14px}
+#menu button[aria-pressed=true],#menu #controlRow button[aria-pressed=true]{background:#cbf1ff;color:#092441}
+#menu #start{background:#ffc46b;color:#13233c;min-width:175px;font-weight:800}
+#weather[hidden]{display:none!important}
+#menu p{color:#f6fcff;text-shadow:0 1px 5px #000}
+#menu #credit{color:#e0eeff}
+@media(max-width:650px) and (orientation:portrait){
+ #vista{background-position:69% top;background-size:auto 77%}
+ #menu{background:linear-gradient(0deg,#031124 0%,#04152ae8 46%,#04152a90 67%,transparent 83%);justify-content:safe flex-end;padding:14px 4vw max(68px,env(safe-area-inset-bottom));gap:6px}
+ #menu button,#menu #controlRow button{font-size:13px;padding:10px 9px}
+ #menu #controlRow button{padding:10px 1px}
+ #instructions,#tricks{margin:0;font-size:13px}#help,#credit{display:none}
+ #menu small{font-size:10px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #menu{display:flex;align-items:flex-start;justify-content:safe center;gap:4px;padding:7px 4vw;touch-action:pan-y}
+ #menu #controlRow{width:min(55vw,420px)}
+ #menu button,#menu #controlRow button{font-size:12px;padding:7px 12px;min-height:32px}
+ #menu #controlRow button{padding:6px 1px}
+ #menu h1{font-size:32px}
+ #menu #instructions,#menu #tricks{font-size:12px;margin:0;max-width:56vw;line-height:1.25}
+ #menu #start{padding:9px 18px}
+ #menu #credit,#menu small,#menu #help{display:none}
+}

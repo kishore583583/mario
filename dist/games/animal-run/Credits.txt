@@ -1,0 +1,84 @@
+Detailed GLB models by Mint (https://mint.gg/free-3d-models/), dedicated to the public domain under Creative Commons CC0 1.0.
+Elephant: cartoon-elephant
+Mammoth: woolly-mammoth
+Unicorn: cartoon-unicorn
+Fox: cartoon-fox
+Penguin: cartoon-penguin
+Polar bear: cartoon-polar-bear
+Snowman: cartoon-snowman-character
+Dragon: cute-baby-dragon
+Snow-covered pine: snow-covered-pine-tree
+Igloo: snow-block-igloo
+Original 2D coloring page templates and web animation by Snowglobe Creatures.
+Assets are imported static models with procedural animation in the web app, not pre-rigged character assets.
+V2 models CC0 by Mint: cartoon-reindeer, cartoon-easter-bunny, cartoon-baby-dinosaur, cartoon-sea-turtle, cartoon-owl, cartoon-dolphin, glowing-fantasy-mushroom, floating-sky-island.
+
+V2 additional CC0 props by Mint: magic-tree, mushroom-house.
+
+Wild Dragon Valley and playable birds: CC0 flying-dragon, flying-bald-eagle, flying-red-tailed-hawk by Mint.
+
+V3: realistic wildlife models and the free animated GLB variants linked on their model pages, Mint (CC0 original assets; free animated versions). https://mint.gg/free-realistic-3d-animal-models
+Species: woolly-mammoth, african-elephant, african-lion, grizzly-bear, white-tailed-deer-buck, gray-wolf, red-fox, emperor-penguin, tyrannosaurus-rex, triceratops, great-white-shark, humpback-whale, spinner-dolphin, hawksbill-sea-turtle, common-octopus, flying-bald-eagle, flying-red-tailed-hawk, pteranodon.
+
+V3.1: CC0 original Hovering Hummingbird and Griffon Vulture (https://mint.gg/free-3d-models/hovering-hummingbird and https://mint.gg/free-3d-models/griffon-vulture). Vulture flight form is an adapted broad-wing bird rig; standing habitat model depicts griffon vulture. Hummingbird uses procedural wing motion.
+
+V3.2: Free animated models from Mint, texture resolution optimized for mobile. Source pages at https://mint.gg/free-3d-models/ followed by bengal-tiger, zebra, golden-retriever-dog, arabian-horse, dairy-cow and koi-fish.
+Detailed GLB models by Mint (https://mint.gg/free-3d-models/), dedicated to the public domain under Creative Commons CC0 1.0.
+Elephant: cartoon-elephant
+Mammoth: woolly-mammoth
+Unicorn: cartoon-unicorn
+Fox: cartoon-fox
+Penguin: cartoon-penguin
+Polar bear: cartoon-polar-bear
+Snowman: cartoon-snowman-character
+Dragon: cute-baby-dragon
+Snow-covered pine: snow-covered-pine-tree
+Igloo: snow-block-igloo
+Original 2D coloring page templates and web animation by Snowglobe Creatures.
+Assets are imported static models with procedural animation in the web app, not pre-rigged character assets.
+V2 models CC0 by Mint: cartoon-reindeer, cartoon-easter-bunny, cartoon-baby-dinosaur, cartoon-sea-turtle, cartoon-owl, cartoon-dolphin, glowing-fantasy-mushroom, floating-sky-island.
+
+V2 additional CC0 props by Mint: magic-tree, mushroom-house.
+
+Wild Dragon Valley and playable birds: CC0 flying-dragon, flying-bald-eagle, flying-red-tailed-hawk by Mint.
+
+V3: realistic wildlife models and the free animated GLB variants linked on their model pages, Mint (CC0 original assets; free animated versions). https://mint.gg/free-realistic-3d-animal-models
+Species: woolly-mammoth, african-elephant, african-lion, grizzly-bear, white-tailed-deer-buck, gray-wolf, red-fox, emperor-penguin, tyrannosaurus-rex, triceratops, great-white-shark, humpback-whale, spinner-dolphin, hawksbill-sea-turtle, common-octopus, flying-bald-eagle, flying-red-tailed-hawk, pteranodon.
+
+V3.1: CC0 original Hovering Hummingbird and Griffon Vulture (https://mint.gg/free-3d-models/hovering-hummingbird and https://mint.gg/free-3d-models/griffon-vulture). Vulture flight form is an adapted broad-wing bird rig; standing habitat model depicts griffon vulture. Hummingbird uses procedural wing motion.
+
+V3.2: Free animated models from Mint, texture resolution optimized for mobile. Source pages at https://mint.gg/free-3d-models/ followed by bengal-tiger, zebra, golden-retriever-dog, arabian-horse, dairy-cow and koi-fish.
+
+
+V1.4 additions and shared model aliases:
+Detailed GLB models by Mint (https://mint.gg/free-3d-models/), dedicated to the public domain under Creative Commons CC0 1.0.
+Elephant: cartoon-elephant
+Mammoth: woolly-mammoth
+Unicorn: cartoon-unicorn
+Fox: cartoon-fox
+Penguin: cartoon-penguin
+Polar bear: cartoon-polar-bear
+Snowman: cartoon-snowman-character
+Dragon: cute-baby-dragon
+Snow-covered pine: snow-covered-pine-tree
+Igloo: snow-block-igloo
+Original 2D coloring page templates and web animation by Snowglobe Creatures.
+Assets are imported static models with procedural animation in the web app, not pre-rigged character assets.
+V2 models CC0 by Mint: cartoon-reindeer, cartoon-easter-bunny, cartoon-baby-dinosaur, cartoon-sea-turtle, cartoon-owl, cartoon-dolphin, glowing-fantasy-mushroom, floating-sky-island.
+
+V2 additional CC0 props by Mint: magic-tree, mushroom-house.
+
+Wild Dragon Valley and playable birds: CC0 flying-dragon, flying-bald-eagle, flying-red-tailed-hawk by Mint.
+
+V3: realistic wildlife models and the free animated GLB variants linked on their model pages, Mint (CC0 original assets; free animated versions). https://mint.gg/free-realistic-3d-animal-models
+Species: woolly-mammoth, african-elephant, african-lion, grizzly-bear, white-tailed-deer-buck, gray-wolf, red-fox, emperor-penguin, tyrannosaurus-rex, triceratops, great-white-shark, humpback-whale, spinner-dolphin, hawksbill-sea-turtle, common-octopus, flying-bald-eagle, flying-red-tailed-hawk, pteranodon.
+
+V3.1: CC0 original Hovering Hummingbird and Griffon Vulture (https://mint.gg/free-3d-models/hovering-hummingbird and https://mint.gg/free-3d-models/griffon-vulture). Vulture flight form is an adapted broad-wing bird rig; standing habitat model depicts griffon vulture. Hummingbird uses procedural wing motion.
+
+V3.2: Free animated models from Mint, texture resolution optimized for mobile. Source pages at https://mint.gg/free-3d-models/ followed by bengal-tiger, zebra, golden-retriever-dog, arabian-horse, dairy-cow and koi-fish.
+
+Six additional models imported from the available local V3.3 web development copy: Asian elephant, baby elephant, olive baboon (animated variants) and CC0 capuchin, squirrel monkey, Japanese macaque (procedural motion). Mint source names and license recorded in original web credits.
+Original butterfly geometry & atlas: Snowglobe expansion, generated by Tools/make_butterfly.py; two procedural wing poses.
+Crystal fox, fairy dragon, moonlight deer and flower bunny are recolorable fantasy variations using the original fox, dragon, reindeer and bunny model (not separate sourced meshes).
+
+V1.5: Rover Robot, Guardian Robot, Robo Rex, Fairy Robot, Mecha Dragon — original procedural geometry, paint atlas and 11 articulated clips per model by Snowglobe Creatures. Source generator: Tools/make_robots.py. No Sketchfab or proprietary character assets included.

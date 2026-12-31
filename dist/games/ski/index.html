@@ -1,0 +1,35 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Powder Lines · Birthy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#9fcbea;color:white;font:600 15px system-ui;overflow:hidden;touch-action:none;user-select:none}
+canvas,main{position:fixed;inset:0;width:100%;height:100%}main{background:linear-gradient(95deg,#082943da,transparent 90%);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:5vw;gap:12px;overflow:auto}button,a{border:none;border-radius:28px;padding:12px 20px;background:#10304ce8;color:white;font:inherit;text-decoration:none;cursor:pointer}button[aria-pressed=true],#start{background:#ffe19b;color:#142e47}h1{font:italic 950 clamp(36px,7vw,100px)/.95 system-ui;letter-spacing:-.06em;margin:0}p{margin:0;line-height:1.5;text-shadow:0 1px 6px #173654}small{letter-spacing:.19em}nav{position:fixed;top:12px;left:0;width:100%;display:flex;justify-content:center;gap:6px;pointer-events:none}nav>*{pointer-events:auto;font-size:13px;padding:9px 14px}#cam{width:min(44vw,330px);max-height:38vh;transform:scaleX(-1);border-radius:16px;object-fit:cover}#hud{position:fixed;inset:0;pointer-events:none;display:flex;justify-content:space-between;padding:14px}b{border-radius:20px;padding:8px 13px;height:fit-content;background:#b53924}b+b{background:#055e83}b+b:before{content:'';position:absolute;top:0;bottom:0;left:50%;width:2px;background:white}#hint{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);background:#102c48d9;padding:10px 16px;border-radius:22px;text-align:center;pointer-events:none}#credit{font-size:11px;padding:0;background:none;text-decoration:underline} [hidden]{display:none!important}
+@media(max-height:490px){main{gap:7px;padding:3vw}button,a{padding:9px 15px}h1{font-size:44px}body{font-size:13px}}@media(max-width:580px){main{background:#12365488}nav{top:auto;bottom:12px}#hint{bottom:75px}button{padding:11px 14px}}
+#jumpPads{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));width:100%;display:flex;justify-content:space-around;pointer-events:none}
+#jumpPads button{pointer-events:auto;touch-action:none;background:#0e274995;border:1px solid #ffffff88;min-width:96px}
+#start{min-width:145px}
+#hint{bottom:22%}
+@media(max-height:490px){main{justify-content:safe center;padding:10px 4vw;gap:4px}main h1{font-size:32px}#instructions{margin:0;font-size:13px}main small,#help{display:none}nav{justify-content:flex-end;padding-right:10px}}
+@media(max-width:580px){#jumpPads{bottom:64px}}
+#hud b{position:relative;text-align:center;line-height:1.3}
+#hud b:after{content:attr(data-info);display:block;font-size:11px;color:#fff8d4}
+#hud b+b:before{position:fixed}
+#tricks{font-size:13px;max-width:450px}
+@media(max-height:490px){#tricks{font-size:12px}#instructions{max-width:90vw}main{overflow-y:auto;touch-action:pan-y}#credit{display:none}}
+#weather{display:flex;gap:6px}#weather button{padding:10px 16px}
+@media(max-height:490px){#weather button{padding:7px 14px}main{padding-top:8px;padding-bottom:8px}#tricks{line-height:1.25}#menu{touch-action:pan-y}#menu>*{flex-shrink:0}}
+#status{position:fixed;pointer-events:none;top:58px;left:50%;transform:translateX(-50%);background:#102e49e8;color:white;white-space:nowrap;border-radius:12px;overflow:hidden;padding:8px 14px;font-size:13px}#timer{color:#ffe19b;margin-right:10px;font-variant-numeric:tabular-nums}#progress{height:3px;position:absolute;bottom:0;left:0;background:#53ebc7}#scores{white-space:pre-line;line-height:2}#stageTitle{font-size:clamp(26px,5vw,72px);margin:0}#next{background:#ffde86;color:#102e49}
+@media(max-height:490px) and (min-width:620px){#menu{display:grid;grid-template-columns:43% 54%;gap:7px 3%;grid-auto-rows:min-content;align-content:center;justify-items:start}#menu[hidden]{display:none}#menu h1{grid-column:1/3}#menu #instructions,#menu #tricks{font-size:12px}#menu button{padding:8px 11px}#menu #controlRow button{padding:5px 1px}#menu #start{grid-column:1/3}#status{top:50px;font-size:12px}}
+@media(max-width:580px){#status{top:70px;font-size:12px}}
+</style><link rel="stylesheet" href="../play-controls.css?v=51">
+<link rel="stylesheet" href="winter.css"><canvas id=view hidden></canvas><div id="vista" aria-hidden="true"></div><div id=hud hidden><b></b><b></b></div>
+<main id=menu><small>BIRTHY  /  ALPINE TOUR</small><h1>Powder Lines</h1>
+<div><button id=solo aria-pressed=false>Solo</button> <button id=duo aria-pressed=true>Split screen</button></div>
+<div id="runs"><button id="tour" aria-pressed="true">Tour · 3 × 2 min</button> <button id="castleRun" aria-pressed="false">Castle Snow</button> <button id="free" aria-pressed="false">Free ski</button></div>
+<div id="weather" role="group" aria-label="Mountain weather"><button aria-pressed="true">Sunset</button><button aria-pressed="false">Snowfall</button><button aria-pressed="false">Rain</button></div>
+<div id="controlRow"></div><p id="instructions"></p><p id=tricks>Gold rings +100 · Sky rings +200 · Flips +300<br>Raise a hand or tap on a ramp to flip. Dip or swipe down to tuck.</p><button id=start>Start tour</button>
+<p id=help>Two players · Turn your phone sideways.</p>
+<a id=credit href=LICENSE.txt>Snow physics adapted from Cold Smoke · MIT</a></main>
+<main id=setup hidden><video autoplay muted playsinline id=cam></video><p id=guide></p><div><button id=cancel>Back</button> <button id=fallback>Use touch</button></div></main>
+<div id="status" hidden><span id="timer"></span><span id="cue"></span><div id="progress"></div></div>
+<main id="finish" hidden><small>POWDER LINES · FINISH</small><h2 id="stageTitle"></h2><p id="scores"></p><button id="next"></button><div><button id="retry">Retry level</button> <button id="home">Menu</button></div></main>
+<div id="jumpPads" hidden></div><div id=hint hidden></div><nav><a href="../../">Birthy</a><button id=pause hidden>Pause</button><button id=back hidden>Menu</button></nav>
+<script type=module src="ski.js?v=56"></script></html>

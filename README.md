@@ -1,30 +1,23 @@
-# Birthy Mario Adventure — Version 13
-**Complete editable game handoff for Gemini / Google AI Studio**
+# V64 • Birthy Games
 
-Published reference: https://birthy-mario-adventure.qysnsx888b.chatgpt.site
+Canonical GitHub repository [kishore583583/mario](https://github.com/kishore583583/mario). Use main for new branches and V64 for the release snapshot. No Vercel migration is implied by this import.
 
-The `dist/` directory is an exact copy of the published Version 13 source and all deployed art. The top-level files in this archive are handoff aids, not changes to the published site. No build framework, npm dependencies, API keys, repository credentials, or hosting-account credentials are required or included.
+Published [dashboard](https://birthy-mario-adventure.qysnsx888b.chatgpt.site/) on Sites. Source commit 4af1d7a7444d4b83b15a9b115ae4afd96aa465d8. GitHub has separate ancestry. All 255 source files are listed in SHA256SUMS.txt. See governance/RELEASE_RECORD.json for release IDs, previous versions and pending checks.
 
-## Start
-1. Extract this ZIP.
-2. From the folder containing package.json, run `npm start` with Node.js installed.
-3. Open http://localhost:4173 in a desktop browser. Alternatively publish the entire **dist/** directory as one static site over HTTPS.
-4. For iPhone/Apple TV use the HTTPS site directly in Safari, rotate to landscape, grant front-camera permission and use Screen Mirroring. Do not use a file:// URL or unsecured phone-to-computer LAN HTTP for camera.
-5. Run `npm test` for the included repeatable synthetic gesture and identity tests.
+ChatGPT • 2026-12-31 UTC • V64 source restored and 197 automated tests passed on Node 24. Physical device checks pending. V65 is reserved for the next feature release.
 
-## Source map
-- `dist/index.html`: lobby, setup, settings, game screen and styles.
-- `dist/game.js`: canvas renderer, level generation, collision and progression, avatar animation, touch/keyboard controls, camera lifecycle, MediaPipe inference, enrollment and gesture-to-game input.
-- `dist/tracking.js`: pure multi-person matching and motion-gesture interpretation.
-- `dist/lobby.css`: responsive landscape / phone / TV layout.
-- `dist/manifest.webmanifest`: optional home-screen app information.
-- `dist/assets/`: every deployed level backdrop, platform, character atlas, collectible, power, boss and creature needed by the game.
-- `GEMINI_HANDOFF.md`: priority issue, improvement requirements and acceptance criteria.
-- `tests/`: synthetic regression tests; these do not substitute for a real camera.
-- `pending-art/`: optional, unintegrated M-cap walk atlas. The idle/jump/kick/crouch atlases were not updated; do not swap only the walk atlas unless intentionally completing the rest of the animation set.
+## Local setup
 
-## Runtime dependencies
-Camera tracking dynamically loads MediaPipe Tasks Vision 0.10.21 (JavaScript module and matching WASM) from jsDelivr and the lite float16 Pose Landmarker model from Google cloud storage. Network access is required for initial model load. These external runtime dependencies are not embedded in the ZIP. Video processing is local; the game has no video upload, recording, account login or recognition database.
+From the repository root, use Node 24 and Python 3. No package installation or build is needed.
 
-## Current status
-Version 13 is published and the model initialization was successfully tested in a browser. The test browser has no physical camera, so live full-body detection, gesture accuracy and level progression on an iPhone were **not** verified. The owner reports motion capture is still not progressing properly. Repair that first. The exact failing phase/device interaction has not yet been confirmed. Read GEMINI_HANDOFF.md before modifying code.
+    python3 governance/verify.py
+    npm test
+    npm start
+
+Open http://127.0.0.1:4173/ or /games/surge/index.html?v=64. Serve only dist. Read AGENTS.md and HANDSHAKE.md before editing. The verifier checks the unchanged V64 baseline. Keep test results separate from device validation.
+
+## Shared assets and behavior
+
+Keep dist intact. Standalone games use direct entry pages in addition to hub.js. Night Surge uses games/animal-run for Three.js and camera tracking, games/ridge for coaching, coins and tree art, games/fx for effects and games/play-controls.js for input. Preserve licenses and external loading paths. Check network-dependent motion models with a real device. Generated originals outside Git, account sessions, agent tools and hosting credentials are not included.
+
+Night Surge has four stages, solo and two-player shared camera, normal speed across pits and a 20 m team reset. Ridge Rush has its own split-screen mode. Verify touch, couch, standing and solo face options, permission denial, sound, pause, stage transitions and landscape mirroring. Refresh changed module query versions consistently from the dashboard through imports.

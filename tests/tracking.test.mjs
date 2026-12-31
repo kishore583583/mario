@@ -28,3 +28,21 @@ test('distinct clothing identities survive a side swap',()=>{
  updateTrack(a,left,1000);updateTrack(b,right,1000);
  assert.deepEqual(matchTracks([a,b],[{...right,x:.75},{...left,x:.25}],1700).pairs,[1,0]);
 });
+test('standing player can steer and jump with legs and one wrist out of frame',()=>{
+ const s={registered:false};
+ const cropped=(raised=false,lean=0)=>{const d=pose(.5,raised,lean);for(const i of [25,26,27,28,16])d.l[i].visibility=0;return d;};
+ updateTrack(s,cropped(),1000);
+ for(let t=1100;t<=1600;t+=100){const g=motionGesture(s,cropped(),t,true);assert.equal(g.direction,0)}
+ motionGesture(s,cropped(false,.12),1700,true);
+ const steer=motionGesture(s,cropped(false,.12),1800,true);assert.equal(steer.direction,-1);assert.ok(steer.walkStrength>=.72);
+ assert.equal(motionGesture(s,cropped(),1900,true).direction,0);
+ motionGesture(s,cropped(true),2000,true);assert.equal(motionGesture(s,cropped(true),2100,true).jump,true);
+ assert.equal(motionGesture(s,cropped(true),2200,true).jump,false);
+ motionGesture(s,cropped(),2300,true);motionGesture(s,cropped(),2400,true);motionGesture(s,cropped(true),2500,true);assert.equal(motionGesture(s,cropped(true),2600,true).jump,true);
+});
+test('one tracked child stays matched when the other is missing',()=>{
+ const a={registered:false},b={registered:false};const left=pose(.25),right=pose(.75);right.appearance=[0,1];
+ updateTrack(a,left,1000);updateTrack(b,right,1000);
+ assert.deepEqual(matchTracks([a,b],[right],1500).pairs,[-1,0]);
+ assert.deepEqual(matchTracks([a,b],[right,left],2300).pairs,[1,0]);
+});

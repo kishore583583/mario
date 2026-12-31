@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {POSES,roster,blendPose,makeSkeleton} from '../dist/games/yoga/poses.js';
+import {readFileSync} from 'node:fs';
+test('family roster has 2 and 4 independent heights and colors, without actual names or photos',()=>{assert.equal(roster(2).length,2);assert.equal(roster(4).length,4);assert.equal(new Set(roster(4).map(a=>a.height)).size,4);assert.equal(new Set(roster(4).map(a=>a.shirt)).size,4)});
+test('every pose transitions with fixed bone lengths and finite joint positions',()=>{for(let i=0;i<POSES.length;i++)for(let step=0;step<=20;step++){const s=makeSkeleton(blendPose(POSES[i],POSES[(i+1)%POSES.length],step/20));for(const a of s.arms){assert.ok(Math.abs(Math.hypot(a.e[0]-a.s[0],a.e[1]-a.s[1])-.40)<1e-7);assert.ok(Math.abs(Math.hypot(a.w[0]-a.e[0],a.w[1]-a.e[1])-.39)<1e-7);}assert.ok(s.head.every(Number.isFinite));for(const l of s.legs){assert.equal(l.f[1],.10)}}});
+test('dashboard loads yoga as a separate page, camera only after opt-in',()=>{const h=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8'),js=readFileSync(new URL('../dist/games/yoga/studio.js',import.meta.url),'utf8');assert.match(h,/href="games\/yoga\/index.html"/);assert.match(js,/mirror.onclick=async/);assert.match(js,/getUserMedia/);assert.match(js,/getTracks\(\).forEach/);});

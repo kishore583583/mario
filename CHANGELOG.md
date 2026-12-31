@@ -1,3 +1,8 @@
-# Release history
-- 2026-12-31: governance framework V1 draft, ChatGPT. No game release or deployment.
-- Night Surge V64: previously reported release; source SHA and tests pending verification.
+# Release notes
+- V64 · Full-speed pits, faster recovery, open moonlit slopes, further cabin views.
+- V63 · Lower camera, fall sound and team rewind.
+- V62 · Lantern Lane and weather effects.
+- V61 · Night Surge shared-screen launch.
+- Backup audit · 2026-12-31 · ChatGPT restored production V64, verified 255 tracked files and passed 197 tests. No gameplay changes. Release IDs and pending work are recorded separately.
+
+- 2026-12-31 UTC · ChatGPT · GitHub import of Sites commit 4af1d7a7444d4b83b15a9b115ae4afd96aa465d8 with 197 passing tests. Previous GitHub main 5fc199ce91b96aa3defb9c0c18277aedfd54cf7c. No hosting change.

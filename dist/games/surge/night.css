@@ -1,0 +1,40 @@
+#menu,#lesson{background-image:linear-gradient(90deg,#080921fa,#101436dc 31%,#10143600 81%),url(night.webp)}
+#lesson{background-image:linear-gradient(#090a25aa,#080921dd),url(night.webp)}
+#menu h1{font-size:clamp(40px,6.2vw,68px);color:white;letter-spacing:-.065em}
+#menu h1 em,#powers b+ b,.powerTip{color:#53f6fc}
+#powers{font:600 13px/1.6 system-ui;color:#eee}
+#powers b{color:#ffb957;margin-right:3px}
+#powers b+b{margin-left:9px}
+.go{background:linear-gradient(105deg,#35deee,#9defe3)}
+#menu button[aria-pressed=true]{background:#99f4ff}
+#menu label{color:#95e5ff}
+aside button{width:clamp(56px,8.7vw,80px);height:clamp(56px,8.7vw,80px);font-size:14px;left:50%;transform:translateX(-50%);bottom:5%;border:2px solid #fff9}
+aside .pulse{left:16%;background:#91371add;border-color:#ffb744}
+aside .storm{background:#15388de6;border-color:#44fcff}
+aside .jump{left:84%}
+aside .cool{background:#0e173eae;color:#ddd;border-color:#8e97b5}
+aside strong{top:18%;text-shadow:0 2px 5px #000}
+#hint{bottom:30%}
+#lesson .powerTip{color:#97fcff}
+@media(max-width:750px){#menu{background-image:linear-gradient(#07072872,#111332f5 68%),url(night.webp)}}
+@media(max-height:570px){#menu h1{font-size:34px}#powers{font-size:11px}}
+@media(max-width:420px){aside+aside button,aside:has(+aside) button{width:47px;height:47px;font-size:11px}}
+@media(max-width:540px){aside+aside .storm,aside:has(+aside) .storm{bottom:calc(5% + 57px)}aside .pulse{left:22%}aside .jump{left:78%}}
+aside b{color:#ffbd75}aside+aside b{color:#68fffc}
+aside+aside div{margin-left:auto;margin-right:52px}
+aside+aside progress{accent-color:#21d9d4}
+@media(max-width:650px){aside+aside div{margin-right:36px}aside div{font-size:11px;padding:5px}}
+#trails button{font-size:clamp(12px,2.6vw,14px)}
+@media(max-width:500px){#trails{display:grid;grid-template-columns:1fr 1fr}#trails span{display:inline;margin-left:5px;font-size:10px}}
+#pit{position:absolute;pointer-events:none;top:11%;left:50%;transform:translateX(-50%);background:#251b32d9;color:#ffd68a;font-size:clamp(11px,1.4vw,17px);padding:5px 12px;border-radius:20px;white-space:nowrap;letter-spacing:.04em}
+#run.falling{box-shadow:inset 0 0 20vmin #7d1024af}
+.falling #pit{top:24%;font-size:clamp(20px,3.4vw,44px);color:white;border:2px solid #ffa34c;padding:6px 20px}
+.falling aside button{opacity:.38}
+@media(max-height:580px){aside button{height:clamp(42px,15vh,60px);width:clamp(42px,15vh,60px);bottom:1.5%;font-size:12px}#pit{top:3%}}
+@media(min-width:670px){
+ aside:has(+aside) .pulse{left:12%}aside:has(+aside) .storm{left:34%}aside:has(+aside) .jump{left:56%}
+ aside+aside .pulse{left:44%}aside+aside .storm{left:66%}aside+aside .jump{left:88%}
+ aside button{bottom:1.6%;width:clamp(48px,12vh,76px);height:clamp(48px,12vh,76px)}
+}
+aside:only-of-type .storm{left:30%}
+@media(max-width:669px){aside:only-of-type .storm{left:50%;bottom:2%}aside:only-of-type button{bottom:2%}}

@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#173e38"><title>Birthy Family Yoga Studio — Design Preview</title><link rel="stylesheet" href="studio.css?v=39"></head><body>
+<main class="shell">
+<header><a class="back" href="../../index.html" aria-label="Back to Birthy games">‹ <span>Games</span></a><div class="brand"><span class="brand-icon">✿</span><div><h1>Family Yoga Studio</h1><p>Move together. Grow together.</p></div></div><div class="controls"><div class="seg" aria-label="Players"><button data-team="2" aria-pressed="false">2</button><button data-team="4" aria-pressed="true">4 players</button></div><button id="mirror" class="toggle" aria-pressed="false">Mirror</button><button id="muscles" class="toggle" aria-pressed="false">◉ Muscle guide</button><button id="full" class="icon" aria-label="Fullscreen">⛶</button></div></header>
+<section class="stage" aria-label="Animated three-dimensional family yoga coach">
+<video id="camera" autoplay muted playsinline hidden></video><canvas id="studio" aria-label="Four animated family yoga instructors on separate mats"></canvas><img id="fallback" src="card.png" alt="Family yoga studio concept" hidden>
+<div class="stage-shade"></div><div class="pose-info"><div class="tag"><span></span> DESIGN PREVIEW</div><h2 id="poseTitle">Mountain</h2><p id="cue">Stand tall. Let your arms relax.</p><div class="sequence" id="sequence">Pose 1 / 8</div></div>
+<div class="clock"><div id="timer" class="timer"><strong id="seconds">30</strong><small>SECONDS</small></div><select id="duration" aria-label="Pose duration"><option value="15">15 sec</option><option value="30" selected>30 sec</option><option value="50">50 sec</option></select></div>
+<div id="anatomy" class="anatomy" hidden><strong>Pose focus</strong><div id="zones"></div><small>Illustrated body areas · not measured activation</small></div>
+<div id="players" class="players" aria-label="Family lineup"></div>
+<div id="mirrorNote" hidden></div><div id="rigLoading" role="status">Loading human rigs…</div><div id="error" hidden>3D rendering is unavailable on this device. The studio artwork is shown instead.</div>
+</section>
+<footer><div class="timeline"><div class="timeline-head"><h3>Family flow</h3><span>Choose any pose to preview</span></div><div id="steps" class="steps"></div></div><div class="actions"><button id="pause" class="secondary" aria-label="Pause demo">Ⅱ Pause</button><button id="next" class="primary">Next pose</button></div></footer>
+<p class="note">UI &amp; 3D animation preview · Camera tracking and family scoring come next. Move only within a comfortable range.</p>
+</main><script type="module" src="studio.js?v=39"></script></body></html>

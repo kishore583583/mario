@@ -208,3 +208,148 @@ body.tvView.cameraPlaying #notice{top:max(48px,calc(env(safe-area-inset-top) + 4
 body.tvView.cameraPlaying #cameraBox{bottom:max(10px,env(safe-area-inset-bottom));right:max(var(--tv-safe-x),env(safe-area-inset-right));width:min(170px,22vw)}
 @media(max-width:760px){.tv-long{display:none}.tv-button{width:auto;min-width:52px;padding:0 8px;gap:5px}.tv-icon{width:15px;height:11px}.tv-icon:after{width:7px;left:2px}.lobby-header-actions{gap:5px}.tv-steps{font-size:14px}}
 @media(orientation:landscape) and (max-height:530px){.tv-button{min-height:35px;height:35px;padding:4px 9px}.tv-steps{gap:5px;font-size:13px}.tv-panel .lobby-config{padding:10px 14px}.tv-panel .lobby-done{margin-top:8px;min-height:37px}.tv-panel #tvFullscreenStatus{font-size:12px}}
+
+/* V16: choose a control mode once, then play immediately. Camera setup is a
+   small non-blocking dock over the actual game, not a full-screen dialog. */
+.mode-help{font-size:12px;line-height:1.25;margin:6px 0;color:#c9e6f6}
+[data-group="players"] button:disabled{opacity:.3;cursor:default}
+[data-group="mode"] .control-choice{white-space:normal;flex:1;min-height:52px}
+body.cameraPlaying #touch,body.cameraPlaying #mute,body.cameraPlaying #playerCount,body.cameraPlaying #rotationHint{display:none!important}
+body.cameraPlaying #cameraBox:not(.previewParked){width:clamp(100px,19vw,180px);right:max(7px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom));border-radius:9px}
+body.cameraPlaying #cameraBox video{max-height:100px;object-fit:contain}
+body.cameraPlaying #cameraMeta small{font-size:10px;padding:3px}
+#overlay.cameraDock{inset:auto max(7px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) auto;width:min(340px,calc(100% - 14px));padding:0;display:block;background:transparent;overflow:visible;z-index:8}
+#overlay.cameraDock .dialog{width:100%;max-height:none;padding:9px;border:1px solid #b5e5ff91;border-radius:12px;background:#102d43ee;color:white;text-align:left;box-shadow:0 4px 15px #00142666;overflow:visible}
+#overlay.cameraDock .dialog strong{font-size:14px;color:white}
+#overlay.cameraDock .dialog p{font-size:12px;line-height:1.3;margin:3px 0;min-height:0;color:#e3f5ff;overflow-wrap:anywhere}
+#overlay.cameraDock .dock-row{display:flex;align-items:center;gap:8px}
+#overlay.cameraDock #cameraPreview:has(#cameraBox.hidden){display:none}
+#overlay.cameraDock #cameraPreview{flex:0 0 100px;min-width:0}
+#overlay.cameraDock #cameraPreview #cameraBox:not(.previewParked){position:relative;inset:auto;width:100%;margin:0;border:1px solid #a5cdf2aa}
+#overlay.cameraDock #cameraPreview #cameraBox video{max-height:75px}
+#overlay.cameraDock .dock-content{flex:1;min-width:0}
+#overlay.cameraDock #statusDots{justify-content:flex-start;margin:5px 0;gap:5px}
+#overlay.cameraDock #statusDots i{width:9px;height:9px}
+#overlay.cameraDock .dock-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px}
+#overlay.cameraDock .secondary{font-size:12px;min-height:34px;padding:5px 9px;margin:0;background:#315775;color:white;border:1px solid #81abcbaa;border-radius:7px}
+@media(orientation:landscape) and (max-height:530px){[data-group="mode"] .control-choice{min-height:38px;font-size:11px}.mode-help{font-size:10px;margin:3px 0}#overlay.cameraDock{width:min(310px,46vw)}body.cameraPlaying #cameraBox video{max-height:68px}#overlay.cameraDock #cameraPreview{flex-basis:80px}#overlay.cameraDock .dialog p{font-size:11px}}
+body.cameraSetup #pause,body.cameraSetup #trackingToggle,body.cameraSetup #fullscreen{display:none!important}
+
+/* V18: full visible viewport. Let the game camera change horizontal FOV
+   rather than making a letterboxed landscape stage in portrait. */
+html{width:100%;height:100%;overflow:hidden}
+body{position:fixed;inset:0 auto auto 0;width:var(--game-width,100vw);height:var(--game-height,100dvh);max-width:none;max-height:none;margin:0;overflow:hidden}
+canvas#world{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none}
+/* The hand silhouette sits over the game itself; the source video remains
+   rendered for Safari tracking but is nearly invisible during gameplay.
+   Keep the real preview visible during initial camera setup or diagnostics. */
+body.handPlaying #cameraBox:not(.previewParked):not(.diagnosticOpen){
+ width:clamp(106px,28vw,158px);bottom:max(6px,env(safe-area-inset-bottom));right:max(6px,env(safe-area-inset-right));
+ border:0;background:transparent;box-shadow:none;overflow:visible;border-radius:0;
+}
+body.handPlaying #cameraBox:not(.previewParked):not(.diagnosticOpen) video{opacity:.01;max-height:108px;width:100%;object-fit:contain}
+body.handPlaying #cameraBox:not(.previewParked):not(.diagnosticOpen) #cameraLabels{background:transparent;filter:drop-shadow(0 2px 2px #102d4388)}
+body.handPlaying #cameraBox:not(.previewParked):not(.diagnosticOpen) #cameraMeta{background:transparent;justify-content:flex-end;padding:0;gap:3px}
+body.handPlaying #cameraBox:not(.previewParked):not(.diagnosticOpen) #cameraMeta small{border-radius:8px;background:#102d43bd;color:#d9fff3;padding:4px 7px;font-size:11px;line-height:1.1}
+body.handPlaying #cameraBox:not(.previewParked):not(.diagnosticOpen) #diagToggle{background:#102d43bd;border:0;font-size:10px;padding:4px 5px}
+@media(orientation:landscape) and (max-height:530px){
+ body.handPlaying #cameraBox:not(.previewParked):not(.diagnosticOpen){width:clamp(88px,15vw,120px)}
+ body.handPlaying #cameraBox:not(.previewParked):not(.diagnosticOpen) video{max-height:70px}
+}
+
+/* Meaningful roster categories, kept in the scrollable picker. */
+.roster-group{grid-column:1/-1;font-size:14px;color:#a9daf5;margin:6px 0 1px;letter-spacing:0;font-weight:850;text-align:left;}
+
+/* Four columns make all 13 courses easier to browse on wider screens. */
+@media(min-width:1000px){.lobby-levels{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.world-title{font-size:13px;min-height:37px;padding:6px 7px}}
+
+/* A small category bar makes a large roster quick on a phone or TV. */
+.roster-tabs{display:flex;flex:none;gap:5px;overflow-x:auto;scrollbar-width:thin;padding:8px 12px;background:#122a43;overscroll-behavior:contain;touch-action:pan-x}
+.roster-tab{flex:none;padding:8px 12px;border-radius:999px;background:#294a67;color:#dbefff;font-weight:750;font-size:12px;border:1px solid #638bac77;white-space:nowrap}
+.roster-tab.selected{color:#173044;background:#ffd36b;border-color:#ffd36b}
+.roster-tab:focus-visible{outline:2px solid #fff;outline-offset:1px}
+
+.world-card[data-cleared="true"] .world-image::after{content:"🏅";position:absolute;left:5px;bottom:5px;border-radius:20px;background:#13304ddb;padding:3px;font-size:15px;line-height:1.2}
+.victory-medal{font-size:48px;line-height:1.1}
+.victory-team{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;max-height:30vh;overflow:auto;padding:6px}
+.victory-hero{max-width:110px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.victory-hero img{height:78px;max-width:100px;object-fit:contain;animation:victory-bounce .7s ease-in-out infinite alternate}
+.victory-hero:nth-child(2n) img{animation-delay:.2s}
+.victory-hero span{font-size:11px;line-height:1.2}
+@keyframes victory-bounce{0%{transform:translateY(0) rotate(-4deg)}100%{transform:translateY(-5px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.victory-hero img{animation:none}}
+
+/* Tiny per-player feedback; no touch deck in TV body mode. */
+#tvGestureReadout{display:none}
+body.tvEasyPlaying #tvGestureReadout{position:absolute;z-index:8;bottom:max(8px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:3px;pointer-events:none;max-width:65vw}
+.tv-player-action{background:#10263cdd;color:var(--player-color);border-left:3px solid var(--player-color);padding:4px 8px;border-radius:5px;font-size:clamp(11px,1.7vw,16px);font-weight:750;line-height:1.2;align-self:flex-start}
+
+/* Independent game links launch a separate app and never activate dashboard game state. */
+.arcade-cards .external-game-card{display:block;overflow:hidden;min-width:0;min-height:68px;border:2px solid #577f9d;border-radius:12px;background:#162f49;color:#edfaff;text-align:center;font-size:13px;line-height:1.1;font-weight:800;font-family:inherit;text-decoration:none}
+.arcade-cards .external-game-card img{object-fit:contain;background:linear-gradient(135deg,#15294c,#27345f);width:100%;height:65px}
+.arcade-cards .external-game-card span{padding:7px 4px;display:block;font-weight:800;line-height:1.1}
+.arcade-cards .external-game-card small{display:block;font-size:10px;color:#c7e6ff;margin-top:3px}
+.arcade-cards .external-game-card:focus-visible{outline:3px solid #72d8ff;outline-offset:2px}
+@media(max-width:550px){.arcade-cards .external-game-card img{height:56px}}
+@media(max-height:440px){.arcade-cards .external-game-card img{height:35px}.arcade-cards .external-game-card{min-height:0}.arcade-cards .external-game-card span{padding:4px}}
+
+.arcade-cards .yoga-card img{object-fit:cover;object-position:center 47%}
+
+#gestureTutorial #tutorialBack{pointer-events:auto;position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:2;min-width:88px;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid #ffffff91;background:#14344e;color:#fff;font-size:16px;font-weight:850;box-shadow:0 3px 10px #00142660;touch-action:manipulation}
+#overlay.cameraDock #cancelMotion{font-size:14px;min-height:44px;padding:7px 13px}
+@media(max-height:430px) and (orientation:landscape){#gestureTutorial #tutorialBack{min-height:38px;font-size:13px;padding:7px 10px;min-width:70px}}
+
+/* Easy access to the two animated squad heroines. */
+.action-girl-picks{display:flex;justify-content:center;gap:6px;margin-top:5px}
+.action-girl-picks.hidden{display:none!important}
+.action-girl-picks button{display:flex;align-items:center;gap:5px;min-height:38px;padding:3px 9px;border:1px solid #8caecc;background:#1d3e59;color:#fff;border-radius:9px;font:700 12px system-ui}
+.action-girl-picks button[aria-pressed="true"]{border-color:#a9e9ff;background:#295b7d}
+.action-girl-picks img{width:24px;height:32px;object-fit:contain}
+@media(max-height:500px) and (orientation:landscape){
+ #blasterHud{top:max(38px,calc(env(safe-area-inset-top) + 32px));max-width:80vw;gap:3px}
+ #blasterHud div{font-size:10px;padding:2px 5px}#blasterHud small{font-size:9px}.weapon-icon{width:21px;height:15px}
+ #touch .gameKey{opacity:.78}
+}
+
+/* Live camera coach: it reuses the active stream and gives the playfield back
+   after tracking is stable. Keep the source video rendered on iOS. */
+body.cameraPlaying:not(.cameraSetup) #cameraBox:not(.previewParked){
+ width:clamp(135px,25vw,280px);right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));
+ border:1px solid #c2ebf2b0;border-radius:12px;background:#10293ddd;
+ box-shadow:0 4px 20px #071a36a3;overflow:hidden;z-index:81;
+ opacity:1;transition:opacity .35s ease-out;
+}
+body.cameraPlaying:not(.cameraSetup) #cameraBox:not(.previewParked) video{
+ opacity:1;max-height:min(25vh,170px);width:100%;object-fit:contain;
+}
+body.cameraPlaying:not(.cameraSetup) #cameraBox[data-assist="dim"]:not(.diagnosticOpen){opacity:.47;transition:opacity 1.2s ease}
+body.cameraPlaying:not(.cameraSetup) #cameraBox[data-assist="fade"]:not(.diagnosticOpen){opacity:.01;transition:opacity 1.5s ease;pointer-events:none}
+body.cameraPlaying:not(.cameraSetup) #cameraBox:not(.previewParked) #cameraMeta{
+ background:#10293dee;padding:2px 4px;justify-content:space-between;
+}
+body.cameraPlaying:not(.cameraSetup) #cameraBox:not(.previewParked) #cameraMeta small{font-size:12px;line-height:1.15;background:transparent;border:0;padding:4px}
+body.cameraPlaying:not(.cameraSetup) #cameraBox:not(.previewParked) #cameraLabels{filter:none}
+#overlay.cameraDock #cameraPreview{flex-basis:clamp(100px,19vw,155px)}
+#overlay.cameraDock #cameraPreview #cameraBox video{max-height:104px}
+#overlay.cameraDock{width:min(415px,calc(100% - 14px))}
+@media(orientation:landscape) and (max-height:530px){
+ body.cameraPlaying:not(.cameraSetup) #cameraBox:not(.previewParked){width:clamp(115px,20vw,185px)}
+ body.cameraPlaying:not(.cameraSetup) #cameraBox:not(.previewParked) video{max-height:24vh}
+ #overlay.cameraDock{width:min(390px,55vw)}
+ #overlay.cameraDock #cameraPreview{flex-basis:clamp(85px,14vw,130px)}
+ #overlay.cameraDock #cameraPreview #cameraBox video{max-height:85px}
+}
+@media(max-width:420px){
+ [data-group="mode"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-group="mode"] .control-choice{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){body.cameraPlaying #cameraBox{transition:none!important}}
+
+/* Face mode is intentionally a single control: tap the world or this thumb target. */
+#faceJump{display:none}
+body.facePlaying #faceJump{display:grid;place-items:center;position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:6;min-width:76px;height:48px;padding:0 15px;background:#143c59bd;border:1px solid #d5f5ffbb;border-radius:15px;color:#fff;font-size:15px;font-weight:850;touch-action:manipulation;box-shadow:0 3px 12px #001b3155}
+body.facePlaying #faceJump:active{background:#327bac}
+body.facePlaying:has(#gestureTutorial:not(.hidden)) #faceJump{display:none}
+body.facePlaying:has(#overlay:not(.hidden)) #faceJump{display:none}
+
+.arcade-cards .fox-card img{object-fit:cover;object-position:center 49%;background:#efdacb}
