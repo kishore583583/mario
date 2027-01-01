@@ -1,10 +1,10 @@
-# V67 • Birthy Games
+# V68 • Birthy Games
 
-Canonical GitHub repository [kishore583583/mario](https://github.com/kishore583583/mario). Use main for new branches and V67 for the release snapshot. No Vercel migration is implied by this import.
+Canonical GitHub repository [kishore583583/mario](https://github.com/kishore583583/mario). Use main for new branches and V68 for the release snapshot. No Vercel migration is implied by this import.
 
-Published [dashboard](https://birthy-mario-adventure.qysnsx888b.chatgpt.site/) on Sites. Source commit eabf1146765d9b6d4e63b6e01067ff29ff8a0940. GitHub has separate ancestry. All 278 source files are listed in SHA256SUMS.txt. See governance/RELEASE_RECORD.json for release IDs, previous versions and pending checks.
+Published [dashboard](https://birthy-mario-adventure.qysnsx888b.chatgpt.site/) on Sites. Source commit f0cb91d0399d0dd998ffcfb6523e86942ef52901. GitHub has separate ancestry. All 287 source files are listed in SHA256SUMS.txt. See governance/RELEASE_RECORD.json for release IDs, previous versions and pending checks.
 
-ChatGPT • 2026-12-31 UTC • V67 Prism Strike swing physics and sound published. 221 automated tests passed on Node 24. Physical device checks pending. V68 is reserved for the next feature release.
+ChatGPT • 2026-12-31 UTC • V68 Neon Barrage published. 235 automated tests passed on Node 24. Physical device checks pending. V69 is reserved for the next feature release.
 
 ## Local setup
 
@@ -14,7 +14,7 @@ From the repository root, use Node 24 and Python 3. No package installation or b
     npm test
     npm start
 
-Open http://127.0.0.1:4173/ or /games/prism/index.html?v=67. Serve only dist. Read AGENTS.md and HANDSHAKE.md before editing. The verifier checks the unchanged V67 baseline. Keep test results separate from device validation.
+Open http://127.0.0.1:4173/ or /games/volt/index.html?v=68. Serve only dist. Read AGENTS.md and HANDSHAKE.md before editing. The verifier checks the unchanged V68 baseline. Keep test results separate from device validation.
 
 ## Shared assets and behavior
 
@@ -25,3 +25,5 @@ Night Surge has four stages, solo and two-player shared camera, normal speed acr
 Use AirPlay → Enable P1 hand cursor to opt in. The tab remembers the choice until Hand off. The dashboard, Prism Strike, Alpine Wake, Ridge Rush, Night Surge, Powder Lines and Animal Run share remote.js. Test front camera hand selection, scroll, pause and resume on iOS. In Prism Strike each player raises one hand. P1 stands on the left.
 
 Prism Strike uses swing.js for grip and angular motion, audio.js for Web Audio effects and sparks.js for the shared Night Surge Effekseer renderer. Swipe or tilt and swing to slice. Tap or push toward the camera to pierce. Verify outputs on both sides of a mirrored display.
+
+Neon Barrage uses games/volt, the shared front camera and Prism Strike spark adapter. Select a starting weapon, hold and drag to fire, tap the weapon to cycle. With hand tracking aim to fire, close and release to swap, or hold P1 fist to pause. Test both players independently across Neon Mile and Core Station.

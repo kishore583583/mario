@@ -18,3 +18,7 @@ ChatGPT • 2026-12-31 UTC • Sites 37ab14429d79c28cb0a19183b7cb6403f99649c4. T
 ## V67 • Prism Strike swing and piercing
 
 ChatGPT • 2026-12-31 UTC • Sites eabf1146765d9b6d4e63b6e01067ff29ff8a0940. Independent blade momentum, wrist tilt, directional slices, thrusts, particle bursts and sound. 221 tests passed. Physical camera and AirPlay audio checks pending. Roll back to Sites V66 or GitHub 74a3d94ef3ea202f5b54dec6ee13e874bc5acdae.
+
+## V68 • Neon Barrage
+
+ChatGPT • 2026-12-31 UTC • Sites f0cb91d0399d0dd998ffcfb6523e86942ef52901. Added a two-player cyberpunk arcade shooter with eight switchable weapons, two districts and drone bosses. 235 tests passed. Physical hand tracking and AirPlay checks pending. Roll back to Sites V67 or GitHub 1db36b83125eb82371ba5b05f7ab826050568193.
