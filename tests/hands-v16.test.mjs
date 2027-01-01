@@ -30,7 +30,7 @@ test('landmark V shape is classified and invalid points rejected',()=>{
 test('camera opens actual world and auto-starts when registered',()=>{
  const game=readFileSync(new URL('../dist/game.js',import.meta.url),'utf8');
  assert.match(game,/state='setup';paused=false;syncTVView\(\);reset\(\);\$\('#menu'\).classList.add\('hidden'\)/);
- assert.match(game,/slots.every\(s=>s.controlReady&&s.present\)/);
+ assert.match(game,/slots.some\(s=>s.controlReady&&s.present\)/);
  assert.match(game,/HandLandmarker.createFromOptions/);
  assert.ok(!game.includes('fallbackToTouch'));
 });

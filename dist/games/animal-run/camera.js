@@ -1,8 +1,9 @@
+import {naturalHop,teamPairs} from '../../family-motion.js?v=69'
 import {faceControl,faceSignal} from '../../face-controls.js'
 import {cameraCaptureConstraints} from '../../tracking.js?v=40';
 import {matchTracks,updateTrack,motionGesture,resetGestures} from './tracking.js';
 const clamp=(v,a,b)=>Math.max(a,Math.min(v,b)),lerp=(a,b,t)=>a+(b-a)*t;
-function confidence(l){return l&&(l.visibility===undefined||l.visibility>.35)}
+function confidence(l){return l&&(l.visibility===undefined||l.visibility>.30)}
 
 function sampleColors(points,data){
  const hist=new Float32Array(16);
@@ -85,8 +86,8 @@ export async function open(n,onConnected=()=>{},control="standing"){
  throw error||Error('Motion tracker unavailable')
 }
 export function read(t,standing,gentle){
- if(!model||video.readyState<2||t-last<62)return
- last=t;const res=model.detectForVideo(video,t)
+ if(!model||video.readyState<2||t-last<44||video.currentTime===prev)return
+ prev=video.currentTime;last=t;const res=model.detectForVideo(video,t)
  if(face){
   const f=faceSignal(res,video.videoWidth/(video.videoHeight||1)),out=faceControl(faceState,f,t)
   const actions=[]
@@ -96,15 +97,15 @@ export function read(t,standing,gentle){
  }
  sample.drawImage(video,0,0,160,100)
  const pix=sample.getImageData(0,0,160,100).data,ds=(res.landmarks||[]).filter(l=>confidence(l[11])&&confidence(l[12])).map(l=>poseDescriptor(l,pix)).sort((a,b)=>a.x-b.x)
- stable=prev===ds.length?stable+1:1;prev=ds.length
- if(!registered&&stable>=3&&ds.length===slots.length){slots.forEach((s,i)=>updateTrack(s,ds[i],t));registered=true}
+ stable=ds.length?stable+1:0
+ if(stable>=2)registered=true
  const jumps=[],actions=[]
  if(registered){
- const {pairs,margins}=matchTracks(slots,ds,t)
+ const {pairs,margins}=teamPairs(slots,ds,t,matchTracks)
  slots.forEach((s,i)=>{
  const d=ds[pairs[i]]
- if(!d){s.present=t-s.lastSeen<550;s.missed=true;return}
- if(s.missed){resetGestures(s,d,t);s.missed=false}
+ if(!d){s.present=!!s.registered&&t-s.lastSeen<350;s.missed=!s.present;return}
+ if(s.missed){s.hop=null;resetGestures(s,d,t);s.missed=false}
  updateTrack(s,d,t,margins[i]>.2);s.gentle=gentle
  const l=d.l
  s.rest??=d.shoulderY
@@ -127,11 +128,12 @@ export function read(t,standing,gentle){
   const shift=(d.x-s.seatX)/width
   const tilt=confidence(l[0])?(1-l[0].x-d.x)/width:0
   const turn=shift+.8*tilt
-  if(Math.abs(turn)>.18)actions.push([i,turn>0?'right':'left'])
+  if(Math.abs(turn)>.14)actions.push([i,turn>0?'right':'left'])
   if(gesture.duck||down>.24)actions.push([i,'duck'])
- }else if(confidence(l[23])&&confidence(l[24])&&Math.abs(lean)>.24)actions.push([i,lean>0?'right':'left'])
+ }else if(confidence(l[23])&&confidence(l[24])&&Math.abs(lean)>.16)actions.push([i,lean>0?'right':'left'])
  if(standing&&down>.29)actions.push([i,'duck'])
- if(gesture.jump&&down<.2&&!wide&&!cross)jumps.push(i)
+ const hop=standing&&naturalHop(s,d,t)
+ if(!cross&&(hop||gesture.jump&&down<.2&&!wide)&&t-(s.jumpTime??-Infinity)>=380){s.jumpTime=t;jumps.push(i)}
  })}
  return {registered,stable,actions,jumps,detected:ds.length,people:registered?slots:ds}
 }

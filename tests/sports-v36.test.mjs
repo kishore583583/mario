@@ -37,12 +37,12 @@ test('sport cards stay small and actual physics assets are deferred by the manif
  for(const i of [0,1,2,3])assert.ok(existsSync(new URL('../dist/games/kart/kart-'+i+'.webp',import.meta.url)));
  assert.ok(existsSync(new URL('../dist/games/common/CANNON-LICENSE.txt',import.meta.url)));
 });
-test('tutorial follows wall time and waits for tracking readiness',async()=>{
+test('tutorial follows wall time without waiting for tracking readiness',async()=>{
  const {runInNewContext}=await import('node:vm');const src=readFileSync(new URL('../dist/game.js',import.meta.url),'utf8'),fn=src.slice(src.indexOf('function tickTutorial('),src.indexOf('const weaponThumbnails'));
  let t=1000;const els={classList:{add(){}},textContent:''};
  const mock={performance:{now:()=>t},tutorialRemaining:5,tutorialWallAt:t,tutorialWasReady:false,tutorialLabel:'',settings:{mode:'camera',players:1},registered:false,slots:[{present:true,controlReady:true}],players:[{}],motionMode:'pose',$:()=>els,clearManualInput(){},sound(){}};
  runInNewContext(fn,mock);t=5000;mock.tickTutorial(.01);assert.equal(mock.tutorialRemaining,5);
- mock.registered=true;t=6000;mock.tickTutorial(.01);assert.equal(mock.tutorialRemaining,5);
- t=8500;mock.tickTutorial(.01);assert.equal(mock.tutorialRemaining,2.5);
+ t=6000;mock.tickTutorial(.01);assert.equal(mock.tutorialRemaining,4);
+ t=8500;mock.tickTutorial(.01);assert.equal(mock.tutorialRemaining,1.5);
  t=11000;mock.tickTutorial(.01);assert.equal(mock.tutorialRemaining,0);
 });

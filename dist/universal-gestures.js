@@ -1,8 +1,9 @@
+import {naturalHop} from './family-motion.js?v=69'
 // Normalized body-relative controls shared by both adventure campaigns.
 // All discrete gestures are debounced and require release to re-arm.
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const visible=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&(p.visibility??1)>.35&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1;
-export function resetUniversal(s){s.universal=null;}
+export function resetUniversal(s){s.hop=null;s.universal=null;}
 export function universalBodyGesture(s,d,now,{standing=true,autoMove=true,autoFire=false,crouchMove=false,diagonalAim=false}={}){
  const l=d.l||[],u=Math.max(.045,d.size||.12),a=d.aspect||1;
  const g=s.universal??=( {lean:0,dir:0,neutral:null,baseY:d.y,baseSize:u,frames:{},armed:{jump:false,special:false,pause:false},at:{},pauseSince:null,duck:false} );
@@ -16,10 +17,10 @@ export function universalBodyGesture(s,d,now,{standing=true,autoMove=true,autoFi
  // still receives smoothing and the existing hysteresis.
  const leanWeight=Math.abs(relativeLean)>.21?.75:.48;
  g.lean=g.lean*(1-leanWeight)+relativeLean*leanWeight;
- let candidate=Math.abs(g.lean)>(g.dir?.055:.105)?Math.sign(g.lean):0;
+ let candidate=Math.abs(g.lean)>(g.dir?.05:.085)?Math.sign(g.lean):0;
  const count=(key,on)=>g.frames[key]=on?(g.frames[key]||0)+1:0;
  if(candidate===g.candidate){if(count('lean',true)>=2)g.dir=candidate;}else{g.candidate=candidate;g.frames.lean=1;}
- if(Math.abs(relativeLean)>.24&&candidate!==0&&Math.sign(relativeLean)===candidate&&torso&&hips)g.dir=candidate;
+ if(Math.abs(relativeLean)>.19&&candidate!==0&&Math.sign(relativeLean)===candidate&&torso&&hips)g.dir=candidate;
  const arms=[[11,13,15],[12,14,16]].map(([i,j,k])=>{
   const sh=l[i],el=l[j],w=l[k];if(!visible(sh)||!visible(w))return null;
   const dx=(w.x-sh.x)*a/u,dy=(w.y-sh.y)/u,ex=visible(el)?(el.x-sh.x)*a/u:0;
@@ -47,6 +48,9 @@ export function universalBodyGesture(s,d,now,{standing=true,autoMove=true,autoFi
  if(cross&&g.armed.pause&&count('cross',true)>=3&&now-g.pauseSince>=450){pause=true;g.armed.pause=false;}else if(!cross)count('cross',false);
  const jumpFrames=count('raise',raise&&!cross&&!dip&&!g.duck);
  if((jumpFrames>=2||(jumpFrames===1&&valid.every(x=>x.strongRaise)))&&g.armed.jump&&now-(g.at.jump??-Infinity)>=550){jump=true;g.armed.jump=false;g.at.jump=now;}
+ if(standing&&naturalHop(s,d,now)&&!cross&&now-(g.at.jump??-Infinity)>=380){
+  jump=true;g.duck=false;g.armed.jump=false;g.at.jump=now
+ }
  const wideFrames=count('wide',wide&&!cross&&!raise&&!g.duck);
  if((wideFrames>=2||(wideFrames===1&&valid.every(x=>x.strongWide)))&&g.armed.special&&now-(g.at.special??-Infinity)>=850){special=true;g.armed.special=false;g.at.special=now;}
  const diagonal=diagonalAim&&!raise&&!wide&&!cross?valid.find(x=>x.diagonal):null;

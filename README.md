@@ -1,10 +1,10 @@
-# V68 • Birthy Games
+# V69 • Birthy Games
 
-Canonical GitHub repository [kishore583583/mario](https://github.com/kishore583583/mario). Use main for new branches and V68 for the release snapshot. No Vercel migration is implied by this import.
+Canonical GitHub repository [kishore583583/mario](https://github.com/kishore583583/mario). Use main for new branches and V69 for the release snapshot. No Vercel migration is implied by this import.
 
-Published [dashboard](https://birthy-mario-adventure.qysnsx888b.chatgpt.site/) on Sites. Source commit f0cb91d0399d0dd998ffcfb6523e86942ef52901. GitHub has separate ancestry. All 287 source files are listed in SHA256SUMS.txt. See governance/RELEASE_RECORD.json for release IDs, previous versions and pending checks.
+Published [dashboard](https://birthy-mario-adventure.qysnsx888b.chatgpt.site/) on Sites. Source commit 7761ab3a9cceec79560bef9d24b307d9bcee9826. GitHub has separate ancestry. All 289 source files are listed in SHA256SUMS.txt. See governance/RELEASE_RECORD.json for release IDs, previous versions and pending checks.
 
-ChatGPT • 2026-12-31 UTC • V68 Neon Barrage published. 235 automated tests passed on Node 24. Physical device checks pending. V69 is reserved for the next feature release.
+ChatGPT • 2026-12-31 UTC • V69 drop-in multiplayer and small hops published. 240 automated tests passed on Node 24. Physical device checks pending. V70 is reserved for the next feature release.
 
 ## Local setup
 
@@ -14,7 +14,7 @@ From the repository root, use Node 24 and Python 3. No package installation or b
     npm test
     npm start
 
-Open http://127.0.0.1:4173/ or /games/volt/index.html?v=68. Serve only dist. Read AGENTS.md and HANDSHAKE.md before editing. The verifier checks the unchanged V68 baseline. Keep test results separate from device validation.
+Open http://127.0.0.1:4173/ or /games/volt/index.html?v=69. Serve only dist. Read AGENTS.md and HANDSHAKE.md before editing. The verifier checks the unchanged V69 baseline. Keep test results separate from device validation.
 
 ## Shared assets and behavior
 

@@ -1,8 +1,8 @@
 // This registry is intentionally tiny: only the selected title is imported.
 export const SPORTS = Object.freeze({
- 'kart-speedway':{game:'kart',title:'Turbo Kart Racing',action:'Turbo',special:'Super turbo',secondary:'Turbo',brake:'Brake',goal:'Race to the finish · collect stars',load:()=>import('./kart/index.js?v=36')},
- 'bowling-alley':{game:'bowling',title:'Family Bowling',action:'Roll',special:'Power roll',secondary:'Roll',brake:'Center aim',goal:'Three frames · two rolls per frame',load:()=>import('./bowling/index.js?v=36')},
- 'soccer-stadium':{game:'soccer',title:'Motion Soccer',action:'Shoot',special:'Power shot',secondary:'Shoot',brake:'Center aim',goal:'Team shooting challenge · beat the keeper',load:()=>import('./soccer/index.js?v=36')}
+ 'kart-speedway':{game:'kart',title:'Turbo Kart Racing',action:'Turbo',special:'Super turbo',secondary:'Turbo',brake:'Brake',goal:'Race to the finish · collect stars',load:()=>import('./kart/index.js?v=69')},
+ 'bowling-alley':{game:'bowling',title:'Family Bowling',action:'Roll',special:'Power roll',secondary:'Roll',brake:'Center aim',goal:'Three frames · two rolls per frame',load:()=>import('./bowling/index.js?v=69')},
+ 'soccer-stadium':{game:'soccer',title:'Motion Soccer',action:'Shoot',special:'Power shot',secondary:'Shoot',brake:'Center aim',goal:'Team shooting challenge · beat the keeper',load:()=>import('./soccer/index.js?v=69')}
 });
 export const sportLevelForGame = game=>Object.keys(SPORTS).find(k=>SPORTS[k].game===game);
 const loaded=new Map();

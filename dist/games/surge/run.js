@@ -3,7 +3,7 @@ import {enableAudio,chime,pickup} from '../ridge/coins.js?v=59'
 import {party,advance,fallTime,jump,fire,tracks as trails,lengths} from './play.js?v=64'
 import {engine} from './scene.js?v=64'
 import {controls} from '../play-controls.js?v=51'
-import * as C from '../animal-run/camera.js?v=51'
+import * as C from '../animal-run/camera.js?v=69'
 const $=id=>document.getElementById(id)
 let n=1,l=0,state='menu',keys={},players=[],ready=0,tracking=false,build,render,last=0,missing=0
 let sound=true,audio
@@ -124,11 +124,11 @@ onkeydown=e=>{
 onkeyup=e=>keys[e.code]=false
 function read(t){
  const r=C.read(t,ctrl.mode!=='couch',true);if(!r)return
- const ok=r.registered&&r.people.every(p=>p.present)
+ const ok=r.registered&&r.people.some(p=>p.present)
  if(state==='setup'){
- ready=ok?(ready||t):0
- $('guide').textContent=ok?'Starting in '+Math.max(1,Math.ceil((ready+2000-t)/1000)):r.detected+' / '+n+' in view · '+(n===2?'Sit or stand side by side':'Face the camera')
- if(ok&&t-ready>=2000)begin()
+ ready ||= t
+ $('guide').textContent=ok?'Ready!':'Starting soon · Join anytime'
+ if(ok||t-ready>=1800)begin()
  return
  }
  missing=ok?0:missing||t;$('hint').hidden=ok||t-missing<600;$('hint').textContent='Move into view or drag to steer'

@@ -2,7 +2,7 @@ import {race,step,clamp,rank,routes} from './race.js'
 import {view} from './view.js'
 import {controls} from '../play-controls.js'
 import {guide} from '../ridge/coach.js'
-import * as C from '../animal-run/camera.js'
+import * as C from '../animal-run/camera.js?v=69'
 import {enableAudio,chime} from '../ridge/coins.js'
 const $=id=>document.getElementById(id)
 let count=1,level=0,mode='menu',r,draw,last,inputs=[],keys={},active=false,ready=0,go=0,session=0
@@ -86,10 +86,10 @@ function read(t){
  const out=C.read(t,controller.mode!=='couch',true)
  if(!out)return
  if(mode==='setup'){
-  const ok=out.registered&&out.people.every(p=>p.present)
-  ready=ok?ready||t:0
-  $('guide').textContent=ok?'Ready! Hold steady…':out.detected+' / '+count+' in view'
-  if(ok&&t-ready>1100)begin()
+  const ok=out.registered&&out.people.some(p=>p.present)
+  ready ||= t
+  $('guide').textContent=ok?'Ready!':'Starting soon · Join anytime'
+  if(ok||t-ready>=1800)begin()
   return
  }
  inputs.forEach(p=>{p.motion=0;p.brake=false})

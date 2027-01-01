@@ -23,7 +23,7 @@ export function createGame(roster,fx={}){
    if(b.position.z>=TRACK_LENGTH&&!a.done){a.done=true;a.finishTime=seconds;fx.sound?.(920,.24);feedback='P'+(a.id+1)+' crossed the finish!';}
   }
   for(const r of rivals){if(!r.done){r.z+=dt*r.speed;if(r.z>=TRACK_LENGTH){r.done=true;r.finishTime=seconds;r.z=TRACK_LENGTH;}r.x=clamp(r.x+Math.sin(seconds*.35+r.phase)*dt*.32,-3.5,3.5);}}
-  if(actors.every(a=>a.done)||seconds>=80){done=true;feedback='Race complete!';}
+  if(actors.some(a=>a.done)&&actors.every((a,k)=>a.done||inputs[k]?.active===false)||seconds>=80){done=true;feedback='Race complete!';}
  }
  function draw(ctx,w,h,art){
   const leader=Math.max(...actors.map(a=>Math.min(TRACK_LENGTH,a.body.position.z))),anchor=Math.max(0,leader-9),horizon=h*.29,bottom=h*.92,middle=w*.5;

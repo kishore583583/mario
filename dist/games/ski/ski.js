@@ -12,7 +12,7 @@ import {compositor} from './post.js?v=54'
 import {rider} from './riders.js'
 import {snowSurface,flurries} from './lighting.js?v=53'
 import * as T from '../animal-run/vendor/three.module.min.js'
-import * as C from '../animal-run/camera.js?v=51'
+import * as C from '../animal-run/camera.js?v=69'
 import {spring,edge,plume,sheet} from './snow.js'
 const $=id=>document.getElementById(id),sin=Math.sin,cos=Math.cos,abs=Math.abs,rand=Math.random,cl=x=>Math.min(1,Math.max(-1,x))
 const renderer=new T.WebGLRenderer({canvas:$('view'),antialias:true,alpha:false})
@@ -252,11 +252,11 @@ function pause(){last=performance.now();if(state==='run'||state==='paused')show(
 $('pause').onclick=pause
 function read(t){
  const r=C.read(t,control.mode!=='couch',true);if(!r)return
- const ok=r.registered&&r.people.every(p=>p.present)
+ const ok=r.registered&&r.people.some(p=>p.present)
  if(state==='setup'){
- ready=ok?(ready||t):0
- $('guide').textContent=ok?'Starting in '+Math.ceil((ready+2000-t)/1000):r.detected+' / '+n+' in view · '+(control.mode==='face'?'Look straight at the camera':control.mode==='couch'?'Sit upright with shoulders visible':n===2?'Stand side by side':'Stand in the center')
- if(ok&&t-ready>=2000)start(true)
+ ready ||= t
+ $('guide').textContent=ok?'Ready!':'Starting soon · Join anytime'
+ if(ok||t-ready>=1800)start(true)
  return
  }
  if(state!=='run')return

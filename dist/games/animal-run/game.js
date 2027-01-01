@@ -1,5 +1,5 @@
 import {controls} from '../play-controls.js?v=51'
-import * as C from './camera.js?v=51'
+import * as C from './camera.js?v=69'
 import {build} from './world.js'
 const $=s=>document.getElementById(s), names=['Fox','Tiger','Wolf','Lion','Horse','Zebra'],colors=['#83ffcf','#ff9db5','#ffdf79','#a6c6ff'],picks=[0,1,2,3]
 let selected=0,n=2,state='menu',world,ctx,buffers={},distance=0,prev=0,drivers=[],mode,tracked=[],attempt=0
@@ -144,11 +144,11 @@ function motion(t){
  if(!r)return
  $('tags').innerHTML=r.people.map((p,i)=>p.present===false||i>=n?'':'<b style="background:'+colors[i]+';left:'+100*p.x+'%;top:'+100*Math.max(.16,p.y-p.size*.75)+'%">'+(r.registered?'P'+(i+1):'•')+'</b>').join('')
  const count=r.registered?r.people.filter(p=>p.present).length:Math.min(n,r.detected)
- const ready=r.registered&&count===n
+ const ready=r.registered&&count>0
  $('cameraDock').dataset.ready=String(ready)
- $('cameraStatus').textContent=ready?'Camera · '+n+'/'+n:'Finding players · '+count+'/'+n
+ $('cameraStatus').textContent=ready?'Camera · '+count+'/'+n:'Finding players · '+count+'/'+n
  tracked=r.registered?r.people.map(p=>p.present):Array(n).fill(false)
- if(r.registered){r.actions.forEach(([i,k])=>act(i,k));r.jumps.forEach(jump)}
+ if(r.registered){r.actions.forEach(([i,k])=>act(i,k));r.jumps.forEach(i=>{if(drivers[i])drivers[i].duck=0;jump(i)})}
 }
 function frame(t){
  requestAnimationFrame(frame)

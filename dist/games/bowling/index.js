@@ -13,7 +13,13 @@ export function createGame(roster,fx={}){
  }
  function next(){const pl=players[active];if(roll>=2||fallen.size===10){pl.frames.push(pl.rolls.slice());pl.rolls=[];roll=0;active++;if(active>=players.length){active=0;frame++;}if(frame>=FRAME_COUNT){done=true;phase='done';feedback='Great bowling!';return;}resetPins();}else{for(const p of pins)if(fallen.has(p.id)){physics.removeBody(p.b);p.b.velocity.setZero();}else{p.b.position.set(p.x,0,p.z);p.b.velocity.setZero();p.b.angularVelocity.setZero();}}
  aim=0;resetBall();phase='aim';time=0;feedback='P'+(active+1)+' • aim and roll';}
- function step(dt,inputs){if(done)return;clock+=dt;time+=dt;if(phase==='aim'){const inp=inputs[active]||{};if(inp.active!==false){aim=clamp(aim+(inp.direction||0)*dt*1.9,-1.45,1.45);if(inp.brake)aim=lerp(aim,0,dt*5);resetBall();}return;}
+ let away=0;
+ function step(dt,inputs){
+  if(!done&&phase==='aim'&&inputs[active]?.active===false&&inputs.some(i=>i.active)){
+   away+=dt;
+   if(away>1.5){away=0;roll=2;next();return}
+  }else away=0;
+ if(done)return;clock+=dt;time+=dt;if(phase==='aim'){const inp=inputs[active]||{};if(inp.active!==false){aim=clamp(aim+(inp.direction||0)*dt*1.9,-1.45,1.45);if(inp.brake)aim=lerp(aim,0,dt*5);resetBall();}return;}
  if(phase==='rolling'){stepPhysics(physics,dt);if(b.position.z>12.9||time>2.8||Math.abs(b.position.x)>2.0){if(time<.3)return;b.velocity.setZero();phase='settle';time=0;}}
  else if(phase==='settle'){stepPhysics(physics,dt);if(time>.7)resolve();}
  else if(phase==='result'&&time>1.35)next();

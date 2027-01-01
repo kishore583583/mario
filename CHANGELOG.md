@@ -22,3 +22,8 @@ ChatGPT • 2026-12-31 UTC • Sites eabf1146765d9b6d4e63b6e01067ff29ff8a0940. I
 ## V68 • Neon Barrage
 
 ChatGPT • 2026-12-31 UTC • Sites f0cb91d0399d0dd998ffcfb6523e86942ef52901. Added a two-player cyberpunk arcade shooter with eight switchable weapons, two districts and drone bosses. 235 tests passed. Physical hand tracking and AirPlay checks pending. Roll back to Sites V67 or GitHub 1db36b83125eb82371ba5b05f7ab826050568193.
+
+## V69 • 2026-12-31
+
+Motion play starts with a partial team. Players can join open slots during play. Small standing hops use shoulder and hip movement, with raised hands still available. Steering takes less lean. The tutorial runs independently of camera registration. Empty seats no longer hold back adventure progress or block bowling turns.
+240 tests passed, including synthetic pose and drop-in tests. Check real devices and AirPlay separately. Rollback target is V68.

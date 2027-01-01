@@ -25,7 +25,7 @@ function options(){
   label(b,i,id,guns[id].trait+' · Tap to swap')
   b.onclick=()=>{loadout[i]=(id+1)%guns.length;options();audio('swap',{})}
  }
- $('desc').textContent=(config[2]?'Raise one hand each. Aim to auto-fire. Make a quick fist to swap. P1 holds a fist to pause. ':'Hold and drag to fire. Tap your weapon to switch. ')+(config[1]?'P1 left · P2 right. ':'')+'Stop three waves of drones.'
+ $('desc').textContent=(config[2]?'Raise a hand. Aim to auto-fire. Make a quick fist to swap. P1 holds a fist to pause. ':'Hold and drag to fire. Tap your weapon to switch. ')+(config[1]?'P1 left · P2 right. ':'')+'Stop three waves of drones.'
 }
 options()
 document.addEventListener('pointerdown',unlock,{passive:true})
@@ -114,8 +114,8 @@ function frame(t){
  requestAnimationFrame(frame)
  if(mode!=='play')return
  const dt=Math.min(.10,Math.max(0,(t-time)/1000));time=t
- const found=!config[2]||r.players.every(p=>p.seen&&t-p.seen<550)
- ready=found?ready+dt:0
+ const found=!config[2]||r.players.some(p=>p.seen&&t-p.seen<550)
+ ready+=dt
  const m=Math.min(innerWidth,innerHeight)
  if(ready>1)step(r,dt,innerWidth/m,innerHeight/m,event)
  view.draw(r,dt);fx.draw(dt)
@@ -125,7 +125,7 @@ function frame(t){
  }
  $('points').textContent=r.players.map(p=>'P'+(p.i+1)+' '+p.score).join(' / ')
  $('health').textContent='Wave '+r.wave+' · ◈ '+r.life
- const note=t<until?notice:!found?'Raise one hand each or tap to use touch':ready<1?'Get ready':r.players[0].fist?'Release to swap · Hold to pause':r.bots.some(b=>b.boss)?'WARDEN':''
+ const note=t<until?notice:!found?'Raise a hand or tap to use touch':ready<1?'Get ready':r.players[0].fist?'Release to swap · Hold to pause':r.bots.some(b=>b.boss)?'WARDEN':''
  $('hint').hidden=!note;$('hint').textContent=note
 }
 requestAnimationFrame(frame)

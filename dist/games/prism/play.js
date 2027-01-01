@@ -98,9 +98,8 @@ function frame(t){
   advance(b,dt,innerWidth,innerHeight,t)
   sounds.motion(i,b,t)
  }
- const found=!config[2]||blades.every(b=>b.seen&&t-b.seen<600)
- if(found)ready+=dt
- else ready=0
+ const found=!config[2]||blades.some(b=>b.seen&&t-b.seen<600)
+ ready+=dt
  freeze=Math.max(0,freeze-dt)
  if(ready>=1.3&&!freeze)tick(r,dt,blades,(b,type,i)=>{
   view.effect(b,type,i)
@@ -119,7 +118,7 @@ function frame(t){
  view.draw(r,blades,dt);fx.draw(dt)
  $('points').textContent=r.points.slice(0,r.n).map((v,i)=>'P'+(i+1)+' '+v).join('  /  ')
  $('health').textContent='Wave '+Math.min(3,1+Math.floor(Math.max(0,r.sent-1)*3/r.total))+' · ◈ '+r.life
- const note=t<until?feedback:!found?(r.n===2?'Raise one hand each · Blue left, red right':'Raise one hand or drag to play'):ready<1.3?'Get ready':fist?'Hold to pause':''
+ const note=t<until?feedback:!found?(r.n===2?'Raise a hand · Blue left, red right':'Raise one hand or drag to play'):ready<1.3?'Get ready':fist?'Hold to pause':''
  $('hint').textContent=note;show('hint',!!note)
  if(r.over)panel('end')
 }
